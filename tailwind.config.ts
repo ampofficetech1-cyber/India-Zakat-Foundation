@@ -21,22 +21,34 @@ const config: Config = {
         mono: ["var(--font-geist-mono)", "monospace"],
       },
       colors: {
-        // --- IndiaZakat brand tokens (fixed hex, brief-mandated) ---
+        // --- Theme-driven brand aliases (backed by CSS variables for future multi-theming) ---
         brand: {
-          DEFAULT: "#F6C000",
-          hover: "#E0AD00",
-          foreground: "#232633",
+          DEFAULT: "hsl(var(--primary))",
+          hover: "hsl(var(--primary-hover))",
+          foreground: "hsl(var(--primary-foreground))",
         },
         charcoal: {
-          DEFAULT: "#232633",
-          light: "#2E3244",
+          DEFAULT: "hsl(var(--secondary))",
+          light: "hsl(var(--secondary-light))",
         },
-        success: "#22C55E",
-        danger: "#EF4444",
-        warning: "#F59E0B",
-        info: "#3B82F6",
+        success: {
+          DEFAULT: "hsl(var(--success))",
+          foreground: "hsl(var(--success-foreground))",
+        },
+        danger: {
+          DEFAULT: "hsl(var(--destructive))",
+          foreground: "hsl(var(--destructive-foreground))",
+        },
+        warning: {
+          DEFAULT: "hsl(var(--warning))",
+          foreground: "hsl(var(--warning-foreground))",
+        },
+        info: {
+          DEFAULT: "hsl(var(--info))",
+          foreground: "hsl(var(--info-foreground))",
+        },
 
-        // --- semantic tokens (theme-aware via CSS variables) ---
+        // --- Standard shadcn semantic tokens ---
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
@@ -70,6 +82,13 @@ const config: Config = {
           DEFAULT: "hsl(var(--popover))",
           foreground: "hsl(var(--popover-foreground))",
         },
+        chart: {
+          "1": "hsl(var(--chart-1))",
+          "2": "hsl(var(--chart-2))",
+          "3": "hsl(var(--chart-3))",
+          "4": "hsl(var(--chart-4))",
+          "5": "hsl(var(--chart-5))",
+        },
       },
       borderRadius: {
         lg: "var(--radius)",
@@ -81,7 +100,7 @@ const config: Config = {
       boxShadow: {
         soft: "0 1px 2px 0 rgb(15 23 42 / 0.04), 0 1px 6px -1px rgb(15 23 42 / 0.06)",
         lift: "0 8px 24px -6px rgb(15 23 42 / 0.12)",
-        glow: "0 0 0 1px rgb(246 192 0 / 0.15), 0 8px 24px -8px rgb(246 192 0 / 0.35)",
+        glow: "0 0 0 1px hsl(var(--primary) / 0.15), 0 8px 24px -8px hsl(var(--primary) / 0.35)",
       },
       keyframes: {
         "accordion-down": {
@@ -96,11 +115,16 @@ const config: Config = {
           from: { transform: "translateX(0)" },
           to: { transform: "translateX(-50%)" },
         },
+        "caret-blink": {
+          "0%,70%,100%": { opacity: "1" },
+          "20%,50%": { opacity: "0" },
+        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
         marquee: "marquee 28s linear infinite",
+        "caret-blink": "caret-blink 1.25s ease-out infinite",
       },
     },
   },

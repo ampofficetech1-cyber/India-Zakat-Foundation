@@ -572,8 +572,8 @@ export function Hero() {
                 <defs>
                   <path id="sealCircle" d="M 50,50 m -37,0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0" />
                 </defs>
-                <circle cx="50" cy="50" r="48" fill="rgba(35,38,51,0.55)" />
-                <text fill="#F6C000" fontSize="11" fontWeight="700" letterSpacing="2.5">
+                <circle cx="50" cy="50" r="48" className="fill-secondary/60" />
+                <text className="fill-primary" fontSize="11" fontWeight="700" letterSpacing="2.5">
                   <textPath href="#sealCircle">100% ZAKAT • SHARI'AH COMPLIANT •</textPath>
                 </text>
               </motion.svg>
@@ -583,7 +583,7 @@ export function Hero() {
             </div>
 
             {/* featured cause bar — syncs with the rotating image */}
-            <div className="absolute inset-x-4 bottom-4 rounded-2xl bg-white/95 p-4 shadow-lift backdrop-blur sm:inset-x-5 sm:bottom-5">
+            <div className="absolute inset-x-4 bottom-4 rounded-2xl border border-border/60 bg-card/95 p-4 shadow-lift backdrop-blur sm:inset-x-5 sm:bottom-5">
               <div className="flex flex-wrap items-end justify-between gap-3">
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center justify-between gap-3">
@@ -599,7 +599,7 @@ export function Hero() {
                           className={
                             i === causeIndex
                               ? "h-1.5 w-5 rounded-full bg-brand transition-all"
-                              : "h-1.5 w-1.5 rounded-full bg-charcoal/20 transition-all hover:bg-charcoal/40"
+                              : "h-1.5 w-1.5 rounded-full bg-foreground/20 transition-all hover:bg-foreground/40"
                           }
                         />
                       ))}
@@ -613,11 +613,11 @@ export function Hero() {
                       exit={{ opacity: 0, y: -8 }}
                       transition={{ duration: 0.35 }}
                     >
-                      <p className="mt-0.5 line-clamp-1 text-sm font-semibold text-charcoal">
+                      <p className="mt-0.5 line-clamp-1 text-sm font-semibold text-card-foreground">
                         {activeCause.title}
                       </p>
                       <div className="mt-2 flex items-center gap-2 text-xs text-muted-foreground">
-                        <span className="font-semibold text-charcoal">
+                        <span className="font-semibold text-card-foreground">
                           {formatINR(activeCause.raised, true)} raised
                         </span>
                         <span>of {formatINR(activeCause.goal, true)}</span>
@@ -648,7 +648,7 @@ export function Hero() {
             className="absolute -left-5 -top-6 hidden rounded-2xl border border-border bg-card p-4 shadow-lift md:block"
           >
             <p className="text-[10px] font-semibold uppercase tracking-wide text-brand-hover">Your impact</p>
-            <p className="mt-0.5 text-2xl font-bold text-charcoal">₹10,000</p>
+            <p className="mt-0.5 text-2xl font-bold text-card-foreground">₹10,000</p>
             <p className="text-xs text-muted-foreground">educates one child for a full year</p>
           </motion.div>
 
@@ -677,7 +677,7 @@ export function Hero() {
                   transition={{ duration: 0.3 }}
                   className="min-w-0"
                 >
-                  <p className="truncate text-xs font-semibold text-charcoal">
+                  <p className="truncate text-xs font-semibold text-card-foreground">
                     {tick.name} donated {formatINR(tick.amount)}
                   </p>
                   <p className="text-[10px] text-muted-foreground">{tick.when}</p>

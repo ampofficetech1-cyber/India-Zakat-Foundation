@@ -13,6 +13,7 @@ import {
 } from "@/lib/validations/auth";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { InputOTP, InputOTPGroup, InputOTPSlot } from "@/components/ui/input-otp";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import type { z } from "zod";
 
@@ -96,13 +97,18 @@ export function ForgotPasswordForm() {
                 <FormItem>
                   <FormLabel>Verification code</FormLabel>
                   <FormControl>
-                    <Input
-                      inputMode="numeric"
-                      maxLength={6}
-                      placeholder="••••••"
-                      className="text-center text-lg tracking-[0.5em]"
-                      {...field}
-                    />
+                    <div className="flex justify-center">
+                      <InputOTP maxLength={6} value={field.value ?? ""} onChange={field.onChange}>
+                        <InputOTPGroup>
+                          <InputOTPSlot index={0} className="h-11 w-11 text-base font-semibold" />
+                          <InputOTPSlot index={1} className="h-11 w-11 text-base font-semibold" />
+                          <InputOTPSlot index={2} className="h-11 w-11 text-base font-semibold" />
+                          <InputOTPSlot index={3} className="h-11 w-11 text-base font-semibold" />
+                          <InputOTPSlot index={4} className="h-11 w-11 text-base font-semibold" />
+                          <InputOTPSlot index={5} className="h-11 w-11 text-base font-semibold" />
+                        </InputOTPGroup>
+                      </InputOTP>
+                    </div>
                   </FormControl>
                   <FormMessage />
                 </FormItem>

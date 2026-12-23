@@ -2,14 +2,23 @@
 
 import * as React from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { getIcon } from "@/components/shared/icon-map";
 import { Bell, LogIn, Search, UserRound } from "lucide-react";
 
 import { MAIN_NAV } from "@/lib/constants";
 import { categories } from "@/lib/data/categories";
+import { causes } from "@/lib/data/causes";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import {
+  CommandDialog,
+  CommandEmpty,
+  CommandGroup,
+  CommandInput,
+  CommandItem,
+  CommandList,
+} from "@/components/ui/command";
 import {
   NavigationMenu,
   NavigationMenuContent,
@@ -17,7 +26,7 @@ import {
   NavigationMenuLink,
   NavigationMenuList,
   NavigationMenuTrigger,
-} from "../ui/navigation-menu";
+} from "@/components/ui/navigation-menu";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -26,13 +35,14 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { Dialog, DialogContent, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Logo } from "@/components/shared/logo";
 import { MobileNav } from "@/components/layout/mobile-nav";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
 
 export function Navbar() {
+  const router = useRouter();
   const [scrolled, setScrolled] = React.useState(false);
+  const [searchOpen, setSearchOpen] = React.useState(false);
 
   React.useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -40,6 +50,11 @@ export function Navbar() {
     window.addEventListener("scroll", onScroll);
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  const navigateFromSearch = (href: string) => {
+    setSearchOpen(false);
+    router.push(href);
+  };
 
   return (
     <header
@@ -108,24 +123,50 @@ export function Navbar() {
         </NavigationMenu>
 
         <div className="flex items-center gap-1.5">
-          <Dialog>
-            <DialogTrigger asChild>
-              <Button variant="ghost" size="icon" aria-label="Search">
-                <Search />
-              </Button>
-            </DialogTrigger>
-            <DialogContent>
-              <DialogTitle>Search causes</DialogTitle>
-              <div className="relative">
-                <Search className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-                <Input
-                  autoFocus
-                  placeholder="Search by title, location, or category…"
-                  className="pl-10"
-                />
-              </div>
-            </DialogContent>
-          </Dialog>
+          <Button
+            variant="ghost"
+            size="icon"
+            aria-label="Search"
+            onClick={() => setSearchOpen(true)}
+          >
+            <Search />
+          </Button>
+          <CommandDialog open={searchOpen} onOpenChange={setSearchOpen}>
+            <CommandInput placeholder="Search causes by title, location, or category…" />
+            <CommandList>
+              <CommandEmpty>No matching causes or categories.</CommandEmpty>
+              <CommandGroup heading="Causes">
+                {causes.map((c) => (
+                  <CommandItem
+                    key={c.id}
+                    value={`${c.title} ${c.location} ${c.category}`}
+                    onSelect={() => navigateFromSearch(`/causes/${c.slug}`)}
+                  >
+                    <div className="flex flex-col">
+                      <span className="text-sm font-medium">{c.title}</span>
+                      <span className="text-xs text-muted-foreground">
+                        {c.category} · {c.location}
+                      </span>
+                    </div>
+                  </CommandItem>
+                ))}
+              </CommandGroup>
+              <CommandGroup heading="Categories">
+                {categories.map((cat) => (
+                  <CommandItem
+                    key={cat.slug}
+                    value={cat.name}
+                    onSelect={() => navigateFromSearch(`/causes?category=${cat.slug}`)}
+                  >
+                    <span>{cat.name}</span>
+                    <span className="ml-auto text-xs text-muted-foreground">
+                      {cat.causeCount} causes
+                    </span>
+                  </CommandItem>
+                ))}
+              </CommandGroup>
+            </CommandList>
+          </CommandDialog>
 
           <DropdownMenu>
             <DropdownMenuTrigger asChild>

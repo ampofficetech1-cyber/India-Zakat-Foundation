@@ -46,14 +46,14 @@ export function AuthShell({
         transition={{ duration: 0.7, delay: 0.35 }}
         className="pointer-events-none absolute left-[6%] top-1/2 hidden w-64 -translate-y-1/2 -rotate-3 xl:block"
       >
-        <div className="overflow-hidden rounded-2xl border border-white/10 bg-white/95 shadow-2xl backdrop-blur">
+        <div className="overflow-hidden rounded-2xl border border-border/60 bg-card/95 shadow-2xl backdrop-blur">
           <div className="relative aspect-[16/10] w-full">
             <Image src={featured.coverImage} alt="" fill className="object-cover" sizes="256px" />
           </div>
           <div className="p-4">
-            <p className="line-clamp-1 text-xs font-semibold text-charcoal">{featured.title}</p>
+            <p className="line-clamp-1 text-xs font-semibold text-card-foreground">{featured.title}</p>
             <div className="mt-2 flex items-center justify-between text-[11px] text-muted-foreground">
-              <span className="font-semibold text-charcoal">{formatINR(featured.raised, true)}</span>
+              <span className="font-semibold text-card-foreground">{formatINR(featured.raised, true)}</span>
               <span className="font-semibold text-brand-hover">{percent}%</span>
             </div>
             <div className="mt-1.5 h-1 w-full overflow-hidden rounded-full bg-muted">
@@ -70,7 +70,7 @@ export function AuthShell({
         transition={{ duration: 0.7, delay: 0.55 }}
         className="pointer-events-none absolute right-[7%] top-[30%] hidden rotate-2 xl:block"
       >
-        <div className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/95 p-3.5 pr-5 shadow-2xl backdrop-blur">
+        <div className="flex items-center gap-3 rounded-2xl border border-border/60 bg-card/95 p-3.5 pr-5 shadow-2xl backdrop-blur">
           <span className="relative flex h-9 w-9 items-center justify-center rounded-full bg-success/15 text-success">
             <HeartHandshake className="h-4.5 w-4.5" />
             <motion.span
@@ -80,7 +80,7 @@ export function AuthShell({
             />
           </span>
           <div>
-            <p className="text-xs font-semibold text-charcoal">Fatima R. donated ₹5,000</p>
+            <p className="text-xs font-semibold text-card-foreground">Fatima R. donated ₹5,000</p>
             <p className="text-[10px] text-muted-foreground">2 min ago</p>
           </div>
         </div>
@@ -93,9 +93,9 @@ export function AuthShell({
         transition={{ duration: 0.7, delay: 0.75 }}
         className="pointer-events-none absolute bottom-[16%] right-[9%] hidden -rotate-2 xl:block"
       >
-        <div className="rounded-2xl border border-white/10 bg-white/95 p-4 shadow-2xl backdrop-blur">
+        <div className="rounded-2xl border border-border/60 bg-card/95 p-4 shadow-2xl backdrop-blur">
           <p className="text-[10px] font-semibold uppercase tracking-wide text-brand-hover">Your impact</p>
-          <p className="mt-0.5 text-xl font-bold text-charcoal">₹10,000</p>
+          <p className="mt-0.5 text-xl font-bold text-card-foreground">₹10,000</p>
           <p className="text-[11px] text-muted-foreground">educates one child for a year</p>
         </div>
       </motion.div>
