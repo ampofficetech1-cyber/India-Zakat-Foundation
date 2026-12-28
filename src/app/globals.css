@@ -1,0 +1,362 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* =========================================================
+   TYPOGRAPHY — change fonts and sizes here only (Portal)
+   ========================================================= */
+@theme {
+  /* Main page headings */
+  --text-display: 1.875rem;
+  --text-display--line-height: 2.25rem;
+  --text-display--letter-spacing: -0.025em;
+  --text-display--font-weight: 700;
+
+  /* Section headings */
+  --text-section: 1.125rem;
+  --text-section--line-height: 1.75rem;
+  --text-section--font-weight: 600;
+
+  /* Card / sub-section titles */
+  --text-subheading: 1rem;
+  --text-subheading--line-height: 1.5rem;
+  --text-subheading--font-weight: 600;
+
+  /* Body text */
+  --text-body: 0.9375rem;
+  --text-body--line-height: 1.6;
+
+  /* Small text */
+  --text-small: 0.75rem;
+  --text-small--line-height: 1rem;
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans), system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), monospace;
+  --font-heading: var(--font-geist-sans), system-ui, sans-serif;
+
+  /* Brand (direct palette access — shared by Portal & Public site) */
+  --color-brand-gold: var(--brand-gold);
+  --color-brand-dark: var(--brand-dark);
+  --color-brand-success: var(--brand-success);
+
+  /* Public site brand aliases */
+  --color-brand: var(--primary);
+  --color-brand-hover: var(--primary-hover);
+  --color-brand-foreground: var(--primary-foreground);
+  --color-charcoal: var(--brand-dark);
+  --color-charcoal-light: var(--secondary-light);
+
+  /* Semantic */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-danger: var(--destructive);
+  --color-danger-foreground: var(--destructive-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Sidebar (Portal) */
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-muted: var(--sidebar-muted);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Charts */
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  /* Shadows */
+  --shadow-brand: 0 8px 20px -8px var(--shadow-brand-color);
+  --shadow-brand-lg: 0 12px 28px -8px var(--shadow-brand-color);
+  --shadow-soft: 0 1px 2px 0 rgb(15 23 42 / 0.04), 0 1px 6px -1px rgb(15 23 42 / 0.06);
+  --shadow-lift: 0 8px 24px -6px rgb(15 23 42 / 0.12);
+  --shadow-glow: 0 0 0 1px color-mix(in srgb, var(--brand-gold) 15%, transparent), 0 8px 24px -8px color-mix(in srgb, var(--brand-gold) 35%, transparent);
+
+  /* Radius */
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+
+  /* Animations */
+  --animate-marquee: marquee 28s linear infinite;
+  --animate-accordion-down: accordion-down 0.2s ease-out;
+  --animate-accordion-up: accordion-up 0.2s ease-out;
+  --animate-caret-blink: caret-blink 1.25s ease-out infinite;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes accordion-down {
+  from {
+    height: 0;
+  }
+  to {
+    height: var(--radix-accordion-content-height);
+  }
+}
+
+@keyframes accordion-up {
+  from {
+    height: var(--radix-accordion-content-height);
+  }
+  to {
+    height: 0;
+  }
+}
+
+@keyframes caret-blink {
+  0%,
+  70%,
+  100% {
+    opacity: 1;
+  }
+  20%,
+  50% {
+    opacity: 0;
+  }
+}
+
+:root {
+  /* =========================================================
+     BRAND PALETTE — change colours here only
+     ========================================================= */
+  --brand-gold: #f5c518;        /* Signature Gold – CTAs, highlights */
+  --brand-dark: #14283f;        /* Deep Navy – brand & typography */
+  --brand-success: #16734b;     /* Emerald – verification & success */
+  --brand-white: #ffffff;       /* Pure White – surfaces */
+  --brand-grey: #f5f7fa;        /* Soft Grey – page background */
+  --brand-danger: #d92d20;      /* Errors */
+
+  /* =========================================================
+     SEMANTIC TOKENS — Portal defaults (eSwift Portal-R1)
+     ========================================================= */
+  --background: var(--brand-white);
+  --foreground: var(--brand-dark);
+  --card: var(--brand-white);
+  --card-foreground: var(--brand-dark);
+  --popover: var(--brand-white);
+  --popover-foreground: var(--brand-dark);
+
+  --primary: var(--brand-gold);
+  --primary-hover: #dcad09;
+  --primary-foreground: var(--brand-dark);
+  --secondary: var(--brand-grey);
+  --secondary-light: #1e3856;
+  --secondary-foreground: var(--brand-dark);
+  --muted: var(--brand-grey);
+  --muted-foreground: color-mix(in srgb, var(--brand-dark) 62%, var(--brand-white));
+  --accent: var(--brand-grey);
+  --accent-foreground: var(--brand-dark);
+
+  --success: var(--brand-success);
+  --success-foreground: var(--brand-white);
+  --destructive: var(--brand-danger);
+  --destructive-foreground: var(--brand-white);
+  --warning: #f59e0b;
+  --warning-foreground: var(--brand-dark);
+  --info: var(--brand-success);
+  --info-foreground: var(--brand-white);
+
+  --border: color-mix(in srgb, var(--brand-dark) 12%, var(--brand-white));
+  --input: var(--border);
+  --ring: var(--brand-gold);
+
+  --sidebar: var(--brand-dark);
+  --sidebar-foreground: var(--brand-white);
+  --sidebar-muted: color-mix(in srgb, var(--brand-white) 62%, var(--brand-dark));
+  --sidebar-primary: var(--brand-gold);
+  --sidebar-primary-foreground: var(--brand-dark);
+  --sidebar-accent: color-mix(in srgb, var(--brand-white) 8%, var(--brand-dark));
+  --sidebar-accent-foreground: var(--brand-white);
+  --sidebar-border: color-mix(in srgb, var(--brand-white) 10%, var(--brand-dark));
+  --sidebar-ring: var(--brand-gold);
+
+  --chart-1: var(--brand-gold);
+  --chart-2: var(--primary-hover);
+  --chart-3: var(--brand-success);
+  --chart-4: var(--brand-dark);
+  --chart-5: var(--warning);
+
+  --shadow-brand-color: color-mix(in srgb, var(--brand-gold) 75%, transparent);
+
+  --radius: 0.625rem;
+}
+
+/* =========================================================
+   PUBLIC WEBSITE SCOPE — preserves dark navy bands & soft grey canvas
+   without altering Portal-R1 screens under (user)
+   ========================================================= */
+.public-site {
+  --background: var(--brand-grey);
+  --secondary: var(--brand-dark);
+  --secondary-foreground: var(--brand-white);
+  --accent: color-mix(in srgb, var(--brand-gold) 12%, var(--brand-white));
+  --radius: 0.75rem;
+}
+
+.dark .public-site {
+  --background: #0b1624;
+  --foreground: #f5f7fa;
+  --card: #102134;
+  --card-foreground: #f5f7fa;
+  --popover: #102134;
+  --popover-foreground: #f5f7fa;
+
+  --primary: #f7cd36;
+  --primary-hover: #fae06b;
+  --primary-foreground: #0e1e30;
+
+  --secondary: #14283f;
+  --secondary-light: #1e3856;
+  --secondary-foreground: #ffffff;
+
+  --muted: #182f49;
+  --muted-foreground: #9fb0c4;
+
+  --accent: #1c3552;
+  --accent-foreground: #f7cd36;
+
+  --destructive: #dc2626;
+  --destructive-foreground: #ffffff;
+
+  --success: #26a66e;
+  --success-foreground: #ffffff;
+  --info: #26a66e;
+  --info-foreground: #ffffff;
+
+  --border: #213c5b;
+  --input: #254365;
+  --ring: #f7cd36;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    @apply font-sans;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-body text-foreground antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
+  ::selection {
+    background-color: color-mix(in srgb, var(--primary) 25%, transparent);
+  }
+}
+
+/* Keep public site's pill button proportions & transparent outline while Portal keeps radix-nova compact buttons */
+.public-site [data-slot="button"] {
+  border-radius: 9999px;
+  font-weight: 600;
+}
+.public-site [data-slot="button"][data-size="default"] {
+  height: 2.75rem;
+  padding-inline: 1.5rem;
+}
+.public-site [data-slot="button"][data-size="sm"] {
+  height: 2.25rem;
+  padding-inline: 1rem;
+  font-size: 0.8125rem;
+}
+.public-site [data-slot="button"][data-size="lg"] {
+  height: 3rem;
+  padding-inline: 2rem;
+  font-size: 1rem;
+}
+.public-site [data-slot="button"][data-size="icon"] {
+  height: 2.5rem;
+  width: 2.5rem;
+}
+.public-site [data-slot="button"][data-variant="outline"]:not(:hover) {
+  background-color: transparent;
+}
+
+@layer utilities {
+  .container-page {
+    @apply mx-auto w-full max-w-[1360px] px-6 lg:px-10;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .bg-grid {
+    background-image: linear-gradient(var(--border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
+
+  .mask-fade-x {
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      black 8%,
+      black 92%,
+      transparent
+    );
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
