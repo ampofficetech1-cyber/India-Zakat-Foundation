@@ -4,7 +4,7 @@ import * as React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { BadgeCheck, Bookmark, Clock, MapPin, Share2 } from "lucide-react";
+import { Bookmark, CheckCircle2, Share2, ShieldCheck } from "lucide-react";
 import { toast } from "sonner";
 
 import { Cause } from "@/types";
@@ -16,6 +16,8 @@ import { Button } from "@/components/ui/button";
 export function CauseCard({ cause, className }: { cause: Cause; className?: string }) {
   const [saved, setSaved] = React.useState(false);
   const percent = percentFunded(cause.raised, cause.goal);
+  const needed = Math.max(0, cause.goal - cause.raised);
+  const supporters = cause.donations.length;
 
   const handleShare = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -38,7 +40,7 @@ export function CauseCard({ cause, className }: { cause: Cause; className?: stri
     <motion.div
       whileHover={{ y: -6 }}
       transition={{ duration: 0.25, ease: "easeOut" }}
-      className={cn("group relative", className)}
+      className={cn("group relative h-full", className)}
     >
       <Link
         href={`/causes/${cause.slug}`}
@@ -52,77 +54,84 @@ export function CauseCard({ cause, className }: { cause: Cause; className?: stri
             sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
             className="object-cover transition-transform duration-500 group-hover:scale-105"
           />
-          <div className="absolute inset-x-0 top-0 flex items-start justify-between p-3">
-            <Badge className="backdrop-blur">{cause.category}</Badge>
+          <div className="absolute inset-x-0 top-0 flex items-start justify-between gap-2 p-3">
+            {cause.verified && (
+              <span className="inline-flex items-center gap-1.5 rounded-xl bg-card/95 px-3 py-1.5 text-xs font-semibold text-success shadow-soft backdrop-blur">
+                <ShieldCheck className="h-3.5 w-3.5" /> Zakat Eligible
+              </span>
+            )}
             {cause.urgent && (
               <Badge variant="danger" className="bg-danger text-white backdrop-blur">
                 Urgent
               </Badge>
             )}
           </div>
-          <div className="absolute bottom-3 right-3 flex gap-2">
-            <button
-              onClick={handleSave}
-              aria-label="Bookmark this cause"
-              className={cn(
-                "flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-charcoal shadow-soft backdrop-blur transition-colors hover:bg-white",
-                saved && "bg-brand text-brand-foreground hover:bg-brand-hover"
-              )}
-            >
-              <Bookmark className="h-4 w-4" fill={saved ? "currentColor" : "none"} />
-            </button>
-            <button
-              onClick={handleShare}
-              aria-label="Share this cause"
-              className="flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-charcoal shadow-soft backdrop-blur transition-colors hover:bg-white"
-            >
-              <Share2 className="h-4 w-4" />
-            </button>
-          </div>
         </div>
 
         <div className="flex flex-1 flex-col p-5">
-          <div className="mb-2 flex items-center gap-1.5">
-            {cause.verified && (
-              <span className="inline-flex items-center gap-1 text-xs font-semibold text-info">
-                <BadgeCheck className="h-3.5 w-3.5" /> Verified
-              </span>
-            )}
-          </div>
+          <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+            {cause.category} · {cause.location}
+          </p>
 
-          <h3 className="line-clamp-2 text-base font-semibold leading-snug text-foreground">
+          <h3 className="mt-1.5 line-clamp-2 text-lg font-bold leading-snug text-foreground">
             {cause.title}
           </h3>
 
-          <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground">
-            <span className="inline-flex items-center gap-1">
-              <MapPin className="h-3.5 w-3.5" /> {cause.location}
-            </span>
-            <span className="inline-flex items-center gap-1">
-              <Clock className="h-3.5 w-3.5" /> {cause.daysLeft} days left
+          <div className="mt-3 flex items-center justify-between text-xs">
+            {cause.verified ? (
+              <span className="inline-flex items-center gap-1 font-medium text-success">
+                <CheckCircle2 className="h-3.5 w-3.5" /> Verified Cause
+              </span>
+            ) : (
+              <span />
+            )}
+            <span className="text-muted-foreground">
+              {supporters} {supporters === 1 ? "Supporter" : "Supporters"}
             </span>
           </div>
 
-          <p className="mt-2 text-xs text-muted-foreground">{cause.beneficiary}</p>
-
-          <div className="mt-4 space-y-2">
-            <div className="flex items-center justify-between text-sm">
-              <span className="font-semibold text-foreground">{formatINR(cause.raised, true)}</span>
-              <span className="font-semibold text-brand-hover">{percent}%</span>
+          <div className="mt-auto pt-4">
+            <div className="flex items-baseline justify-between gap-2">
+              <span className="text-lg font-bold text-success">{formatINR(cause.raised)}</span>
+              <span className="text-xs text-muted-foreground">of {formatINR(cause.goal)}</span>
             </div>
-            <Progress value={percent} />
-            <div className="text-xs text-muted-foreground">
-              Goal: {formatINR(cause.goal, true)}
-            </div>
-          </div>
 
-          <div className="mt-5 flex items-center gap-2">
-            <Button size="sm" variant="outline" className="flex-1" onClick={handleShare}>
-              <Share2 className="h-3.5 w-3.5" /> Share
-            </Button>
-            <Button size="sm" className="flex-1">
-              Donate Now
-            </Button>
+            <Progress
+              value={percent}
+              className="mt-2 h-2 bg-muted [&>div]:bg-success [&>div]:bg-none"
+            />
+
+            <div className="mt-2 flex items-center justify-between text-xs">
+              <span className="text-muted-foreground">{percent}% Funded</span>
+              <span className="font-semibold text-foreground">{formatINR(needed)} Needed</span>
+            </div>
+
+            <div className="mt-5 flex items-center gap-2">
+              <Button className="h-11 flex-1 font-bold">Donate Now</Button>
+              <Button
+                type="button"
+                variant="outline"
+                size="icon"
+                onClick={handleShare}
+                aria-label="Share this cause"
+                className="h-11 w-11 shrink-0"
+              >
+                <Share2 className="h-4 w-4" />
+              </Button>
+              <Button
+                type="button"
+                variant="outline"
+                size="icon"
+                onClick={handleSave}
+                aria-label="Bookmark this cause"
+                className={cn(
+                  "h-11 w-11 shrink-0",
+                  saved && "border-primary bg-accent text-brand-hover"
+                )}
+              >
+                <Bookmark className="h-4 w-4" fill={saved ? "currentColor" : "none"} />
+              </Button>
+            </div>
           </div>
         </div>
       </Link>

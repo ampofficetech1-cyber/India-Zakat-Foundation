@@ -209,6 +209,10 @@ export function Navbar() {
             </DropdownMenuContent>
           </DropdownMenu>
 
+          <Button asChild size="sm" className="hidden md:inline-flex">
+            <Link href="/#raise-a-cause">Raise a Cause</Link>
+          </Button>
+
           <Button asChild size="sm" className="hidden sm:inline-flex">
             <Link href="/signup">Sign Up</Link>
           </Button>

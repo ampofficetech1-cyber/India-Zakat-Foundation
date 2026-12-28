@@ -170,6 +170,33 @@ export const howItWorksSteps = [
   },
 ];
 
+export const raiseACauseSteps = [
+  {
+    id: "r1",
+    title: "Submit Cause Details",
+    description:
+      "Share applicant details, supporting documents, and the exact funding needed for education, healthcare, or relief.",
+  },
+  {
+    id: "r2",
+    title: "Field & Document Check",
+    description:
+      "Our local verification volunteers and compliance team validate every document and visit on the ground.",
+  },
+  {
+    id: "r3",
+    title: "Zakat Council Review",
+    description:
+      "The Zakat Council confirms Shari'ah eligibility and tags the cause for Zakat or Sadaqah contributions.",
+  },
+  {
+    id: "r4",
+    title: "Go Live & Direct Disbursement",
+    description:
+      "Once published and funded, amounts are paid directly to the school, hospital, or verified vendor.",
+  },
+];
+
 export const whyIndiaZakat = [
   { icon: "ScrollText", title: "Shari'ah Compliant", description: "Every Zakat-tagged cause is reviewed by our Zakat Council." },
   { icon: "BadgeCheck", title: "Genuine & Verified Causes", description: "Field verification and document review before any cause goes live." },

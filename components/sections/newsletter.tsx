@@ -28,7 +28,7 @@ export function Newsletter() {
   };
 
   return (
-    <section className="pb-20 sm:pb-28">
+    <section id="newsletter" className="scroll-mt-24 pb-20 sm:pb-28">
       <div className="container-page">
         <Reveal className="mx-auto max-w-xl rounded-3xl border border-border bg-card p-8 text-center shadow-soft sm:p-12">
           <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-brand/15 text-brand-hover">

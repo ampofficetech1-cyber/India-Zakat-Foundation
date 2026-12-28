@@ -17,9 +17,9 @@ export function CategoriesPreview() {
           description="Every category below is reviewed by our Zakat Council for Shari'ah eligibility."
         />
 
-        <div className="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+        <div className="mt-12 grid grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-5">
           {categories.slice(0, 5).map((c, i) => (
-            <Reveal key={c.slug} delay={i * 0.06}>
+            <Reveal key={c.slug} delay={i * 0.06} className="h-full">
               <CategoryCard category={c} />
             </Reveal>
           ))}

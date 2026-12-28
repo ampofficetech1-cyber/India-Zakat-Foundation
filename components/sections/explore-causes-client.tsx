@@ -15,13 +15,14 @@ import { EmptyState } from "@/components/shared/empty-state";
 import { Reveal } from "@/components/shared/reveal";
 import { Skeleton } from "@/components/ui/skeleton";
 
-type SortKey = "trending" | "newest" | "goal-high" | "urgent";
+type SortKey = "trending" | "featured" | "newest" | "goal-high" | "urgent";
 
 const SORT_LABELS: Record<SortKey, string> = {
   trending: "Trending",
+  featured: "Featured",
+  newest: "Newest",
   urgent: "Ending soon",
   "goal-high": "Highest goal",
-  newest: "Newest",
 };
 
 export function ExploreCausesClient() {
@@ -30,8 +31,9 @@ export function ExploreCausesClient() {
   const searchParams = useSearchParams();
 
   const category = searchParams.get("category") ?? "all";
+  const rawSort = searchParams.get("sort");
+  const sort: SortKey = rawSort && rawSort in SORT_LABELS ? (rawSort as SortKey) : "trending";
   const [query, setQuery] = React.useState("");
-  const [sort, setSort] = React.useState<SortKey>("trending");
   const [loading, setLoading] = React.useState(true);
 
   React.useEffect(() => {
@@ -39,23 +41,39 @@ export function ExploreCausesClient() {
     return () => clearTimeout(t);
   }, []);
 
-  const setCategory = (slug: string) => {
+  const updateParams = (mutate: (params: URLSearchParams) => void) => {
     const params = new URLSearchParams(searchParams.toString());
-    if (slug === "all") params.delete("category");
-    else params.set("category", slug);
+    mutate(params);
     router.replace(`${pathname}${params.size ? `?${params}` : ""}`, { scroll: false });
   };
 
+  const setCategory = (slug: string) =>
+    updateParams((params) => {
+      if (slug === "all") params.delete("category");
+      else params.set("category", slug);
+    });
+
+  const setSort = (nextSort: SortKey) =>
+    updateParams((params) => {
+      if (nextSort === "trending") params.delete("sort");
+      else params.set("sort", nextSort);
+    });
+
+  const pool = React.useMemo(
+    () => (sort === "featured" ? causes.filter((c) => c.featured) : causes),
+    [sort]
+  );
+
   const countFor = (slug: string) => {
-    if (slug === "all") return causes.length;
+    if (slug === "all") return pool.length;
     const cat = categories.find((c) => c.slug === slug);
-    return cat ? causes.filter((c) => c.category === cat.name).length : 0;
+    return cat ? pool.filter((c) => c.category === cat.name).length : 0;
   };
 
   const activeCategory = categories.find((c) => c.slug === category);
 
   const filtered = React.useMemo(() => {
-    let list = causes.filter((c) =>
+    let list = pool.filter((c) =>
       `${c.title} ${c.location} ${c.beneficiary}`.toLowerCase().includes(query.toLowerCase())
     );
 
@@ -76,17 +94,20 @@ export function ExploreCausesClient() {
     }
 
     return list;
-  }, [query, activeCategory, sort]);
+  }, [pool, query, activeCategory, sort]);
 
-  const hasFilters = category !== "all" || query.length > 0;
+  const hasFilters = category !== "all" || query.length > 0 || sort === "featured";
 
   const clearAll = () => {
     setQuery("");
-    setCategory("all");
+    updateParams((params) => {
+      params.delete("category");
+      params.delete("sort");
+    });
   };
 
   const CategoryPills = (
-    <div className="flex gap-2 overflow-x-auto pb-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+    <div className="flex flex-wrap gap-2">
       {[{ slug: "all", name: "All" }, ...categories].map((c) => {
         const active = category === c.slug;
         return (
@@ -134,7 +155,7 @@ export function ExploreCausesClient() {
       </section>
 
       {/* sticky filter toolbar */}
-      <div className="sticky top-[4.5rem] z-30 border-b border-border bg-background/90 backdrop-blur-lg">
+      <div className="z-30 border-b border-border bg-background/90 backdrop-blur-lg sm:sticky sm:top-[4.5rem]">
         <div className="container-page space-y-3 py-4">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
             <div className="relative flex-1">
@@ -158,11 +179,11 @@ export function ExploreCausesClient() {
             </div>
 
             <Select value={sort} onValueChange={(v) => setSort(v as SortKey)}>
-              <SelectTrigger className="sm:w-44" aria-label="Sort causes">
-                <span className="flex items-center gap-2">
-                  <SlidersHorizontal className="h-3.5 w-3.5 text-muted-foreground" />
+              <SelectTrigger className="sm:w-48" aria-label="Sort causes">
+                <div className="flex items-center gap-2">
+                  <SlidersHorizontal className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
                   <SelectValue placeholder="Sort by" />
-                </span>
+                </div>
               </SelectTrigger>
               <SelectContent>
                 {(Object.keys(SORT_LABELS) as SortKey[]).map((key) => (
@@ -183,6 +204,7 @@ export function ExploreCausesClient() {
         <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
           <p className="text-sm text-muted-foreground">
             Showing <span className="font-semibold text-foreground">{filtered.length}</span>{" "}
+            {sort === "featured" ? "featured " : ""}
             {filtered.length === 1 ? "cause" : "causes"}
             {activeCategory && (
               <>

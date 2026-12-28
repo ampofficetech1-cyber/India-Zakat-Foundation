@@ -251,7 +251,7 @@
 //                     <span>of {formatINR(heroCause.goal, true)}</span>
 //                     <span className="font-semibold text-brand-hover">{percent}%</span>
 //                   </div>
-//                   <div className="mt-2 h-1.5 w-full min-w-[200px] overflow-hidden rounded-full bg-muted">
+//                   <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-muted">
 //                     <motion.div
 //                       className="h-full rounded-full bg-brand"
 //                       initial={{ width: 0 }}
@@ -414,12 +414,13 @@ export function Hero() {
         transition={{ duration: 11, repeat: Infinity, ease: "easeInOut" }}
       />
 
-      <div className="container-page relative grid grid-cols-1 items-center gap-14 pb-14 pt-20 lg:grid-cols-[0.9fr_1.1fr] lg:pt-24">
+      <div className="container-page relative grid grid-cols-1 items-center gap-10 pb-12 pt-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14 lg:pb-14 lg:pt-24">
         {/* Left: copy */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+          className="order-2 flex min-w-0 flex-col items-center text-center lg:order-1 lg:items-start lg:text-left"
         >
           <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-xs font-semibold text-white/80">
             <Sparkles className="h-3.5 w-3.5 text-brand" />
@@ -428,7 +429,7 @@ export function Hero() {
 
           <h1 className="mt-6 text-balance text-4xl font-bold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-[3.6rem]">
             Turn your Zakat into someone's{" "}
-            <span className="relative inline-block min-w-[9ch] text-brand">
+            <span className="relative inline-block text-brand lg:min-w-[9ch]">
               <AnimatePresence mode="wait">
                 <motion.span
                   key={ROTATING_WORDS[wordIndex]}
@@ -449,7 +450,7 @@ export function Hero() {
             your account to the beneficiary, with 12A/80G receipts and Shari'ah compliance built in.
           </p>
 
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+          <div className="mt-8 flex w-full max-w-xs flex-col gap-3 sm:max-w-none sm:flex-row sm:justify-center lg:w-auto lg:justify-start">
             <Button size="lg" asChild className="shadow-glow">
               <Link href="/causes">
                 Explore Causes <ArrowRight className="h-4 w-4" />
@@ -466,7 +467,7 @@ export function Hero() {
           </div>
 
           {/* avatar stack + trust chip */}
-          <div className="mt-10 flex items-center gap-4">
+          <div className="mt-10 flex items-center justify-center gap-4 text-left lg:justify-start">
             <div className="flex -space-x-2.5">
               {AVATAR_SEEDS.map((seed) => (
                 <Image
@@ -489,7 +490,7 @@ export function Hero() {
             </p>
           </div>
 
-          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-white/70">
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-white/70 lg:justify-start">
             <div className="flex items-center gap-2 text-xs font-medium">
               <ShieldCheck className="h-4 w-4 text-success" /> 12A/80G Compliant
             </div>
@@ -507,7 +508,7 @@ export function Hero() {
           initial={{ opacity: 0, scale: 0.96 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.7, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-          className="relative"
+          className="relative order-1 min-w-0 lg:order-2"
         >
           {/* tilted brand frame behind the image */}
           <div
@@ -625,7 +626,7 @@ export function Hero() {
                       </div>
                     </motion.div>
                   </AnimatePresence>
-                  <div className="mt-2 h-1.5 w-full min-w-[200px] overflow-hidden rounded-full bg-muted">
+                  <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-muted">
                     <motion.div
                       className="h-full rounded-full bg-brand"
                       animate={{ width: `${percent}%` }}

@@ -41,6 +41,24 @@ export function MobileNav() {
           ))}
         </nav>
 
+        <div className="mt-4 flex flex-col gap-2">
+          <SheetClose asChild>
+            <Button variant="outline" asChild>
+              <Link href="/login">Login</Link>
+            </Button>
+          </SheetClose>
+          <SheetClose asChild>
+            <Button asChild>
+              <Link href="/#raise-a-cause">Raise a Cause</Link>
+            </Button>
+          </SheetClose>
+          <SheetClose asChild>
+            <Button asChild>
+              <Link href="/signup">Sign Up</Link>
+            </Button>
+          </SheetClose>
+        </div>
+
         <Separator className="my-4" />
 
         <div className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Categories</div>
@@ -56,19 +74,6 @@ export function MobileNav() {
             </SheetClose>
           ))}
         </nav>
-
-        <div className="mt-auto flex flex-col gap-2 pt-6">
-          <SheetClose asChild>
-            <Button variant="outline" asChild>
-              <Link href="/login">Login</Link>
-            </Button>
-          </SheetClose>
-          <SheetClose asChild>
-            <Button asChild>
-              <Link href="/signup">Sign Up</Link>
-            </Button>
-          </SheetClose>
-        </div>
       </SheetContent>
     </Sheet>
   );

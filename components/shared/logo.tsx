@@ -1,30 +1,47 @@
 import Link from "next/link";
-import { HandHeart } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 
 export function Logo({ className, dark }: { className?: string; dark?: boolean }) {
+  const ink = dark ? "text-white" : "text-foreground";
+  const sub = dark ? "text-white/85" : "text-foreground/80";
+
   return (
-    <Link href="/" className={cn("flex items-center gap-2.5 group", className)} aria-label="IndiaZakat home">
-      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand text-brand-foreground shadow-soft transition-transform group-hover:scale-105">
-        <HandHeart className="h-5 w-5" strokeWidth={2.25} />
+    <Link
+      href="/"
+      className={cn("group inline-flex flex-col items-center leading-none", className)}
+      aria-label="IndiaZakat.com — Transforming Lives. Together."
+    >
+      <span className="flex items-center gap-1.5">
+        <svg
+          viewBox="0 0 36 36"
+          className="h-7 w-7 shrink-0 transition-transform group-hover:scale-105 sm:h-8 sm:w-8"
+          aria-hidden="true"
+        >
+          <circle cx="18" cy="18" r="18" className="fill-primary" />
+          <path
+            d="M11 10.5H25V13.8L15.6 22.3H25V25.5H10.8V22.2L20.1 13.7H11V10.5Z"
+            className="fill-primary-foreground"
+          />
+        </svg>
+        <span className="text-[19px] font-extrabold tracking-tight sm:text-[21px]">
+          <span className={ink}>India</span>
+          <span className="text-primary">Zakat</span>
+          <span className={ink}>.com</span>
+        </span>
       </span>
-      <span className="flex flex-col leading-none">
-        <span className="flex items-baseline gap-0.5">
-          <span
-            className={cn(
-              "rounded-md bg-brand px-1.5 py-0.5 text-[15px] font-bold tracking-tight text-brand-foreground"
-            )}
-          >
-            IndiaZakat
-          </span>
-          <span className={cn("text-[15px] font-medium", dark ? "text-white/70" : "text-muted-foreground")}>
-            .com
-          </span>
-        </span>
-        <span className={cn("mt-0.5 text-[10px] font-medium tracking-wide", dark ? "text-white/50" : "text-muted-foreground")}>
-          On the path of self-sustenance
-        </span>
+
+      <span className={cn("mt-1 text-[9.5px] font-medium tracking-tight", sub)}>
+        Transforming Lives. Together.
+      </span>
+      <span
+        className={cn(
+          "mt-0.5 text-[8.5px] font-normal tracking-tight",
+          sub,
+          !dark && "hidden sm:block"
+        )}
+      >
+        An Initiative of Association of Muslim Professionals
       </span>
     </Link>
   );

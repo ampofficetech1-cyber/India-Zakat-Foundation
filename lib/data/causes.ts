@@ -610,6 +610,13 @@ export function getFeaturedCauses(): Cause[] {
   return causes.filter((c) => c.featured);
 }
 
+// shortcut: sorts by numeric id until API provides createdAt, replace when backend connects
+export function getLatestCauses(limit = 6): Cause[] {
+  return [...causes]
+    .sort((a, b) => Number(b.id.slice(1)) - Number(a.id.slice(1)))
+    .slice(0, limit);
+}
+
 export function getCauseBySlug(slug: string): Cause | undefined {
   return causes.find((c) => c.slug === slug);
 }

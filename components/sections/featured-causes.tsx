@@ -28,6 +28,7 @@ export function FeaturedCauses() {
               eyebrow="Trending"
               title="Featured causes"
               description="Verified, high-impact causes that need your support right now."
+              className="text-center sm:text-left"
             />
             <div className="flex gap-2">
               <CarouselPrevious className="static h-10 w-10 translate-y-0" />
@@ -39,7 +40,7 @@ export function FeaturedCauses() {
             {featured.map((cause, i) => (
               <CarouselItem
                 key={cause.id}
-                className="basis-[88%] pl-6 sm:basis-[46%] lg:basis-[31%]"
+                className="basis-full pl-6 sm:basis-[46%] lg:basis-[31%]"
               >
                 <Reveal delay={i * 0.08}>
                   <CauseCard cause={cause} />
@@ -51,7 +52,7 @@ export function FeaturedCauses() {
 
         <div className="mt-10 flex justify-center">
           <Button variant="outline" size="lg" asChild>
-            <Link href="/causes">View all causes</Link>
+            <Link href="/causes?sort=featured">View all causes</Link>
           </Button>
         </div>
       </div>
