@@ -173,27 +173,33 @@ export const howItWorksSteps = [
 export const raiseACauseSteps = [
   {
     id: "r1",
-    title: "Submit Cause Details",
+    title: "Basic Details",
     description:
-      "Share applicant details, supporting documents, and the exact funding needed for education, healthcare, or relief.",
+      "Add the cause title, summary, category, amount to be raised, Zakat eligibility, end date, and cover image.",
   },
   {
     id: "r2",
-    title: "Field & Document Check",
+    title: "Beneficiary & Bank Details",
     description:
-      "Our local verification volunteers and compliance team validate every document and visit on the ground.",
+      "Share beneficiary information, address, and the institution, hospital, or vendor bank details with bank proof.",
   },
   {
     id: "r3",
-    title: "Zakat Council Review",
+    title: "Masjid & Local References",
     description:
-      "The Zakat Council confirms Shari'ah eligibility and tags the cause for Zakat or Sadaqah contributions.",
+      "Provide your local Masjid and Imam Sahab details along with a community reference for ground verification.",
   },
   {
     id: "r4",
-    title: "Go Live & Direct Disbursement",
+    title: "Category Documents",
     description:
-      "Once published and funded, amounts are paid directly to the school, hospital, or verified vendor.",
+      "Upload category-based mandatory and supporting documents (PDF, DOC, JPG, or PNG up to 5 MB each).",
+  },
+  {
+    id: "r5",
+    title: "KYC & Declarations",
+    description:
+      "Submit beneficiary Aadhaar (and optional PAN), confirm all three verification and transfer consents, and submit.",
   },
 ];
 
