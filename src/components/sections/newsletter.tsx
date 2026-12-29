@@ -28,22 +28,22 @@ export function Newsletter() {
   };
 
   return (
-    <section id="newsletter" className="scroll-mt-24 pb-20 sm:pb-28">
+    <section id="newsletter" className="scroll-mt-24 py-12 sm:py-16">
       <div className="container-page">
-        <Reveal className="mx-auto max-w-xl rounded-3xl border border-border bg-card p-8 text-center shadow-soft sm:p-12">
-          <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-brand/15 text-brand-hover">
+        <Reveal className="mx-auto max-w-xl rounded-3xl border border-border bg-card p-8 text-center shadow-soft sm:p-10">
+          <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-success/10 text-success">
             <Mail className="h-5 w-5" />
           </span>
           <h2 className="mt-5 text-2xl font-bold text-foreground">Stay close to the impact</h2>
-          <p className="mt-2 text-sm text-muted-foreground">
+          <p className="mt-2 text-sm text-muted-foreground sm:text-base">
             Monthly updates on newly verified causes and completed impact reports.
           </p>
-          <form onSubmit={handleSubmit(onSubmit)} className="mt-6 flex flex-col gap-3 sm:flex-row">
+          <form onSubmit={handleSubmit(onSubmit)} className="mt-6 flex flex-col items-stretch gap-3 sm:flex-row sm:items-start">
             <div className="flex-1 text-left">
-              <Input placeholder="you@example.com" {...register("email")} aria-label="Email address" />
+              <Input className="h-11" placeholder="you@example.com" {...register("email")} aria-label="Email address" />
               {errors.email && <p className="mt-1.5 text-xs font-medium text-danger">{errors.email.message}</p>}
             </div>
-            <Button type="submit" disabled={isSubmitting}>
+            <Button type="submit" className="h-11 shrink-0" disabled={isSubmitting}>
               {isSubmitting ? "Subscribing…" : "Subscribe"}
             </Button>
           </form>

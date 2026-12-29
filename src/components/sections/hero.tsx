@@ -414,20 +414,20 @@ export function Hero() {
         transition={{ duration: 11, repeat: Infinity, ease: "easeInOut" }}
       />
 
-      <div className="container-page relative grid grid-cols-1 items-center gap-10 pb-12 pt-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14 lg:pb-14 lg:pt-24">
+      <div className="container-page relative grid grid-cols-1 items-center gap-10 pb-10 pt-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12 lg:pb-12 lg:pt-16">
         {/* Left: copy */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-          className="order-2 flex min-w-0 flex-col items-center text-center lg:order-1 lg:items-start lg:text-left"
+          className="flex min-w-0 flex-col items-center text-center lg:items-start lg:text-left"
         >
-          <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-xs font-semibold text-white/80">
-            <Sparkles className="h-3.5 w-3.5 text-brand" />
+          <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-xs font-semibold text-white/90 sm:text-[13px]">
+            <Sparkles className="h-3.5 w-3.5 text-success" />
             India's Zakat-based crowdfunding platform
           </span>
 
-          <h1 className="mt-6 text-balance text-4xl font-bold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-[3.6rem]">
+          <h1 className="mt-5 text-balance text-4xl font-bold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-[3.5rem]">
             Turn your Zakat into someone's{" "}
             <span className="relative inline-block text-brand lg:min-w-[9ch]">
               <AnimatePresence mode="wait">
@@ -445,21 +445,21 @@ export function Hero() {
             </span>
           </h1>
 
-          <p className="mt-6 max-w-lg text-balance text-base leading-relaxed text-white/65 sm:text-lg">
+          <p className="mt-5 max-w-lg text-balance text-base leading-relaxed text-white/80 sm:text-lg">
             Verified education, healthcare, and relief causes across India — every rupee tracked from
             your account to the beneficiary, with 12A/80G receipts and Shari'ah compliance built in.
           </p>
 
-          <div className="mt-8 flex w-full max-w-xs flex-col gap-3 sm:max-w-none sm:flex-row sm:justify-center lg:w-auto lg:justify-start">
+          <div className="mt-7 flex w-full max-w-xs flex-col gap-3 sm:max-w-none sm:flex-row sm:justify-center lg:w-auto lg:justify-start">
             <Button size="lg" asChild className="shadow-glow">
               <Link href="/causes">
-                Explore Causes <ArrowRight className="h-4 w-4" />
+                Donate Now <ArrowRight className="h-4 w-4" />
               </Link>
             </Button>
             <Button
               size="lg"
               variant="outline"
-              className="border-white/20 text-white hover:bg-white/10 hover:text-white"
+              className="border-white/25 text-white hover:bg-white/10 hover:text-white"
               asChild
             >
               <Link href="/how-it-works">See how it works</Link>
@@ -467,7 +467,7 @@ export function Hero() {
           </div>
 
           {/* avatar stack + trust chip */}
-          <div className="mt-10 flex items-center justify-center gap-4 text-left lg:justify-start">
+          <div className="mt-8 flex items-center justify-center gap-4 text-left lg:justify-start">
             <div className="flex -space-x-2.5">
               {AVATAR_SEEDS.map((seed) => (
                 <Image
@@ -479,26 +479,26 @@ export function Hero() {
                   className="rounded-full border-2 border-secondary"
                 />
               ))}
-              <span className="flex h-9 w-9 items-center justify-center rounded-full border-2 border-secondary bg-brand text-[10px] font-bold text-brand-foreground">
+              <span className="flex h-9 w-9 items-center justify-center rounded-full border-2 border-secondary bg-success text-[10px] font-bold text-white">
                 37K+
               </span>
             </div>
-            <p className="text-xs leading-snug text-white/60">
+            <p className="text-sm leading-snug text-white/80">
               <span className="font-semibold text-white">37,800+ donors</span> trust IndiaZakat
               <br />
               with their Zakat every year
             </p>
           </div>
 
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-white/70 lg:justify-start">
-            <div className="flex items-center gap-2 text-xs font-medium">
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2.5 text-white/85 lg:justify-start">
+            <div className="flex items-center gap-2 text-xs font-medium sm:text-sm">
               <ShieldCheck className="h-4 w-4 text-success" /> 12A/80G Compliant
             </div>
-            <div className="flex items-center gap-2 text-xs font-medium">
-              <BadgeCheck className="h-4 w-4 text-info" /> Shari'ah Reviewed
+            <div className="flex items-center gap-2 text-xs font-medium sm:text-sm">
+              <BadgeCheck className="h-4 w-4 text-success" /> Shari'ah Reviewed
             </div>
-            <div className="flex items-center gap-2 text-xs font-medium">
-              <HeartHandshake className="h-4 w-4 text-brand" /> 100% to the cause
+            <div className="flex items-center gap-2 text-xs font-medium sm:text-sm">
+              <HeartHandshake className="h-4 w-4 text-success" /> 100% to the cause
             </div>
           </div>
         </motion.div>
@@ -508,16 +508,16 @@ export function Hero() {
           initial={{ opacity: 0, scale: 0.96 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.7, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-          className="relative order-1 min-w-0 lg:order-2"
+          className="relative min-w-0"
         >
-          {/* tilted brand frame behind the image */}
+          {/* tilted accent frame behind the image */}
           <div
             aria-hidden
-            className="pointer-events-none absolute inset-0 -rotate-2 rounded-[2rem] border border-brand/30 bg-brand/10"
+            className="pointer-events-none absolute inset-0 -rotate-2 rounded-[2rem] border border-success/30 bg-success/10"
           />
           <div
             aria-hidden
-            className="pointer-events-none absolute -inset-8 rounded-[3rem] bg-brand/10 blur-2xl"
+            className="pointer-events-none absolute -inset-8 rounded-[3rem] bg-success/10 blur-2xl"
           />
 
           {/* floating sparkles */}
@@ -525,7 +525,7 @@ export function Hero() {
             <motion.span
               key={i}
               aria-hidden
-              className="pointer-events-none absolute z-10 text-brand"
+              className="pointer-events-none absolute z-10 text-emerald-300"
               style={{ top: s.top, left: s.left }}
               animate={{ y: [0, -8, 0], opacity: [0.4, 1, 0.4], rotate: [0, 20, 0] }}
               transition={{ duration: 3.6, repeat: Infinity, delay: s.delay, ease: "easeInOut" }}
@@ -573,13 +573,13 @@ export function Hero() {
                 <defs>
                   <path id="sealCircle" d="M 50,50 m -37,0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0" />
                 </defs>
-                <circle cx="50" cy="50" r="48" className="fill-secondary/60" />
-                <text className="fill-primary" fontSize="11" fontWeight="700" letterSpacing="2.5">
+                <circle cx="50" cy="50" r="48" className="fill-secondary/70" />
+                <text className="fill-emerald-300" fontSize="11" fontWeight="700" letterSpacing="2.5">
                   <textPath href="#sealCircle">100% ZAKAT • SHARI'AH COMPLIANT •</textPath>
                 </text>
               </motion.svg>
               <span className="absolute inset-0 flex items-center justify-center">
-                <BadgeCheck className="h-6 w-6 text-brand" />
+                <BadgeCheck className="h-6 w-6 text-emerald-300" />
               </span>
             </div>
 
@@ -588,7 +588,7 @@ export function Hero() {
               <div className="flex flex-wrap items-end justify-between gap-3">
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center justify-between gap-3">
-                    <p className="text-[10px] font-semibold uppercase tracking-wide text-brand-hover">
+                    <p className="text-xs font-semibold uppercase tracking-wide text-success">
                       Featured Cause
                     </p>
                     <div className="flex gap-1">
@@ -599,7 +599,7 @@ export function Hero() {
                           aria-label={`Show featured cause ${i + 1}`}
                           className={
                             i === causeIndex
-                              ? "h-1.5 w-5 rounded-full bg-brand transition-all"
+                              ? "h-1.5 w-5 rounded-full bg-success transition-all"
                               : "h-1.5 w-1.5 rounded-full bg-foreground/20 transition-all hover:bg-foreground/40"
                           }
                         />
@@ -617,18 +617,18 @@ export function Hero() {
                       <p className="mt-0.5 line-clamp-1 text-sm font-semibold text-card-foreground">
                         {activeCause.title}
                       </p>
-                      <div className="mt-2 flex items-center gap-2 text-xs text-muted-foreground">
-                        <span className="font-semibold text-card-foreground">
+                      <div className="mt-1.5 flex items-center gap-2 text-xs text-muted-foreground">
+                        <span className="font-semibold text-success">
                           {formatINR(activeCause.raised, true)} raised
                         </span>
                         <span>of {formatINR(activeCause.goal, true)}</span>
-                        <span className="font-semibold text-brand-hover">{percent}%</span>
+                        <span className="font-semibold text-success">{percent}%</span>
                       </div>
                     </motion.div>
                   </AnimatePresence>
-                  <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-muted">
+                  <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-muted">
                     <motion.div
-                      className="h-full rounded-full bg-brand"
+                      className="h-full rounded-full bg-success"
                       animate={{ width: `${percent}%` }}
                       transition={{ duration: 0.8, ease: "easeOut" }}
                     />
@@ -648,7 +648,7 @@ export function Hero() {
             transition={{ duration: 0.6, delay: 0.5 }}
             className="absolute -left-5 -top-6 hidden rounded-2xl border border-border bg-card p-4 shadow-lift md:block"
           >
-            <p className="text-[10px] font-semibold uppercase tracking-wide text-brand-hover">Your impact</p>
+            <p className="text-xs font-semibold uppercase tracking-wide text-success">Your impact</p>
             <p className="mt-0.5 text-2xl font-bold text-card-foreground">₹10,000</p>
             <p className="text-xs text-muted-foreground">educates one child for a full year</p>
           </motion.div>
@@ -690,13 +690,13 @@ export function Hero() {
       </div>
 
       {/* scrolling category marquee ribbon */}
-      <div className="relative border-t border-white/10 py-4">
+      <div className="relative border-t border-white/10 py-3.5">
         <div className="mask-fade-x overflow-hidden">
           <div className="flex w-max animate-marquee items-center gap-8">
             {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((item, i) => (
-              <span key={i} className="flex items-center gap-8 text-sm font-semibold text-white/40">
+              <span key={i} className="flex items-center gap-8 text-sm font-semibold text-white/80">
                 {item}
-                <span className="h-1.5 w-1.5 rounded-full bg-brand/60" />
+                <span className="h-1.5 w-1.5 rounded-full bg-success" />
               </span>
             ))}
           </div>

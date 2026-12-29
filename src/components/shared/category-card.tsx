@@ -26,12 +26,12 @@ export function CategoryCard({ category, className }: { category: Category; clas
 
         <div className="flex min-w-0 flex-1 flex-col">
           <h3 className="text-base font-semibold text-foreground">{category.name}</h3>
-          <p className="mt-0.5 line-clamp-2 text-xs text-muted-foreground sm:mt-1.5 sm:flex-1 sm:text-sm">
+          <p className="mt-1 text-sm leading-snug text-muted-foreground sm:mt-1.5 sm:flex-1">
             {category.description}
           </p>
-          <div className="mt-2 flex items-center justify-between text-xs font-semibold sm:mt-4">
+          <div className="mt-2.5 flex items-center justify-between text-xs font-semibold sm:mt-4">
             <span className="whitespace-nowrap text-muted-foreground">{category.causeCount} causes</span>
-            <span className="hidden items-center gap-1 text-brand-hover opacity-0 transition-opacity group-hover:opacity-100 sm:inline-flex">
+            <span className="hidden items-center gap-1 text-success opacity-0 transition-opacity group-hover:opacity-100 sm:inline-flex">
               Explore <ArrowRight className="h-3.5 w-3.5" />
             </span>
           </div>

@@ -4,7 +4,7 @@ import * as React from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { getIcon } from "@/components/shared/icon-map";
-import { Bell, LayoutDashboard, LogIn, Search, UserRound } from "lucide-react";
+import { Bell, LayoutDashboard, LogIn, Search, UserPlus, UserRound } from "lucide-react";
 
 import { MAIN_NAV } from "@/lib/constants";
 import { categories } from "@/lib/data/categories";
@@ -112,7 +112,7 @@ export function Navbar() {
                 <div className="border-t border-border p-3">
                   <Link
                     href="/categories"
-                    className="flex items-center justify-center rounded-xl py-2 text-sm font-semibold text-brand-hover hover:bg-muted"
+                    className="flex items-center justify-center rounded-xl py-2 text-sm font-semibold text-success hover:bg-muted"
                   >
                     View all categories
                   </Link>
@@ -197,30 +197,32 @@ export function Navbar() {
                 <UserRound />
               </Button>
             </DropdownMenuTrigger>
-            <DropdownMenuContent align="end">
-              <DropdownMenuItem asChild>
-                <Link href="/dashboard">
-                  <LayoutDashboard className="h-4 w-4" /> User Portal
-                </Link>
-              </DropdownMenuItem>
-              <DropdownMenuSeparator />
+            <DropdownMenuContent align="end" className="w-44">
               <DropdownMenuItem asChild>
                 <Link href="/login">
                   <LogIn className="h-4 w-4" /> Login
                 </Link>
               </DropdownMenuItem>
               <DropdownMenuItem asChild>
-                <Link href="/signup">Create an account</Link>
+                <Link href="/signup">
+                  <UserPlus className="h-4 w-4" /> Sign Up
+                </Link>
+              </DropdownMenuItem>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem asChild>
+                <Link href="/dashboard">
+                  <LayoutDashboard className="h-4 w-4" /> User Portal
+                </Link>
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
 
-          <Button asChild size="sm" className="hidden md:inline-flex">
+          <Button asChild size="sm" variant="outline" className="hidden md:inline-flex">
             <Link href="/raise-cause">Raise a Cause</Link>
           </Button>
 
           <Button asChild size="sm" className="hidden sm:inline-flex">
-            <Link href="/signup">Sign Up</Link>
+            <Link href="/causes">Donate</Link>
           </Button>
 
           <MobileNav />

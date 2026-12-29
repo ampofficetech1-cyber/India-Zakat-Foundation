@@ -23,8 +23,8 @@ export function SectionHeading({
       )}
     >
       {eyebrow && (
-        <span className="mb-3 inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1 text-xs font-semibold uppercase tracking-wide text-brand-hover">
-          <span className="h-1.5 w-1.5 rounded-full bg-brand" />
+        <span className="mb-3 inline-flex items-center gap-2 rounded-full border border-border bg-card px-3.5 py-1 text-xs font-semibold uppercase tracking-wide text-success sm:text-[13px]">
+          <span className="h-1.5 w-1.5 rounded-full bg-success" />
           {eyebrow}
         </span>
       )}

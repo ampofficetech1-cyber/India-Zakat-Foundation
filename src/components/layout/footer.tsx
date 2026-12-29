@@ -31,12 +31,12 @@ function SocialIcon({ label }: { label: string }) {
 
 export function Footer() {
   return (
-    <footer className="border-t border-white/10 bg-secondary text-white">
+    <footer className="border-t border-white/10 bg-secondary pb-20 text-white md:pb-0">
       <div className="container-page py-16">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
           <div>
             <Logo dark />
-            <p className="mt-5 max-w-sm text-sm leading-relaxed text-white/60">
+            <p className="mt-5 max-w-sm text-sm leading-relaxed text-white/80">
               {SITE.name}.com is India's Zakat-based crowdfunding platform, initiated by the{" "}
               {SITE.initiative}, bringing Zakat Seekers and Zakat Givers onto a single, transparent
               platform — without seeking any commercial benefit.
@@ -48,7 +48,7 @@ export function Footer() {
             <ul className="mt-4 space-y-3">
               {FOOTER_LINKS.explore.map((l) => (
                 <li key={l.href}>
-                  <Link href={l.href} className="text-sm text-white/60 transition-colors hover:text-brand">
+                  <Link href={l.href} className="text-sm text-white/80 transition-colors hover:text-white">
                     {l.label}
                   </Link>
                 </li>
@@ -61,7 +61,7 @@ export function Footer() {
             <ul className="mt-4 space-y-3">
               {FOOTER_LINKS.library.map((l) => (
                 <li key={l.href}>
-                  <Link href={l.href} className="text-sm text-white/60 transition-colors hover:text-brand">
+                  <Link href={l.href} className="text-sm text-white/80 transition-colors hover:text-white">
                     {l.label}
                   </Link>
                 </li>
@@ -71,15 +71,15 @@ export function Footer() {
 
           <div>
             <h4 className="text-sm font-semibold text-white">Contact</h4>
-            <ul className="mt-4 space-y-3 text-sm text-white/60">
+            <ul className="mt-4 space-y-3 text-sm text-white/80">
               <li className="flex items-start gap-2.5">
-                <Phone className="mt-0.5 h-4 w-4 shrink-0 text-brand" /> {SITE.phone}
+                <Phone className="mt-0.5 h-4 w-4 shrink-0 text-emerald-300" /> {SITE.phone}
               </li>
               <li className="flex items-start gap-2.5">
-                <Mail className="mt-0.5 h-4 w-4 shrink-0 text-brand" /> {SITE.email}
+                <Mail className="mt-0.5 h-4 w-4 shrink-0 text-emerald-300" /> {SITE.email}
               </li>
               <li className="flex items-start gap-2.5">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-brand" />
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-emerald-300" />
                 <span>{SITE.address}</span>
               </li>
             </ul>
@@ -89,7 +89,7 @@ export function Footer() {
                   key={s.label}
                   href={s.href}
                   aria-label={s.label}
-                  className="flex h-9 w-9 items-center justify-center rounded-full bg-brand text-brand-foreground transition-colors hover:bg-brand-hover"
+                  className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20"
                 >
                   <SocialIcon label={s.label} />
                 </Link>
@@ -100,7 +100,7 @@ export function Footer() {
 
         <Separator className="my-10 bg-white/10" />
 
-        <div className="flex flex-col items-center gap-3 text-center text-xs text-white/50 sm:flex-row sm:justify-between">
+        <div className="flex flex-col items-center gap-3 text-center text-xs text-white/75 sm:flex-row sm:justify-between">
           <p>© {new Date().getFullYear()} {SITE.name}.com — {SITE.initiative}.</p>
           <p>Registered under 12A / 80G · Shari'ah compliance reviewed by the Zakat Council</p>
         </div>

@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 
 export function CategoriesPreview() {
   return (
-    <section className="bg-muted/40 py-20 sm:py-28">
+    <section className="bg-muted/40 py-12 sm:py-16">
       <div className="container-page">
         <SectionHeading
           eyebrow="Where your Zakat goes"
@@ -17,7 +17,7 @@ export function CategoriesPreview() {
           description="Every category below is reviewed by our Zakat Council for Shari'ah eligibility."
         />
 
-        <div className="mt-12 grid grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-5">
+        <div className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-5">
           {categories.slice(0, 5).map((c, i) => (
             <Reveal key={c.slug} delay={i * 0.06} className="h-full">
               <CategoryCard category={c} />

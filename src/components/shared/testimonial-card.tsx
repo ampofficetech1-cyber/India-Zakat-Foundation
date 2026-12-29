@@ -7,7 +7,7 @@ import { initials } from "@/lib/utils";
 export function TestimonialCard({ testimonial }: { testimonial: Testimonial }) {
   return (
     <figure className="flex h-full flex-col rounded-2xl border border-border bg-card p-6 shadow-soft">
-      <div className="mb-3 flex gap-0.5 text-brand">
+      <div className="mb-3 flex gap-0.5 text-success">
         {Array.from({ length: testimonial.rating }).map((_, i) => (
           <Star key={i} className="h-4 w-4" fill="currentColor" strokeWidth={0} />
         ))}
@@ -22,7 +22,7 @@ export function TestimonialCard({ testimonial }: { testimonial: Testimonial }) {
         </Avatar>
         <div>
           <div className="text-sm font-semibold text-foreground">{testimonial.name}</div>
-          <div className="text-xs text-muted-foreground">{testimonial.role}</div>
+          <div className="text-xs font-medium text-muted-foreground">{testimonial.role}</div>
         </div>
       </figcaption>
     </figure>

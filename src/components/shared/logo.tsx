@@ -4,12 +4,12 @@ import { cn } from "@/lib/utils";
 
 export function Logo({ className, dark }: { className?: string; dark?: boolean }) {
   const ink = dark ? "text-white" : "text-foreground";
-  const sub = dark ? "text-white/85" : "text-foreground/80";
+  const sub = dark ? "text-white/90" : "text-foreground/85";
 
   return (
     <Link
       href="/"
-      className={cn("group inline-flex flex-col items-center leading-none", className)}
+      className={cn("group inline-flex flex-col items-start leading-none sm:items-center", className)}
       aria-label="IndiaZakat.com — Transforming Lives. Together."
     >
       <span className="flex items-center gap-1.5">
@@ -24,23 +24,17 @@ export function Logo({ className, dark }: { className?: string; dark?: boolean }
             className="fill-primary-foreground"
           />
         </svg>
-        <span className="text-[19px] font-extrabold tracking-tight sm:text-[21px]">
+        <span className="text-[18px] font-extrabold tracking-tight sm:text-[21px]">
           <span className={ink}>India</span>
           <span className="text-primary">Zakat</span>
           <span className={ink}>.com</span>
         </span>
       </span>
 
-      <span className={cn("mt-1 text-[9.5px] font-medium tracking-tight", sub)}>
+      <span className={cn("mt-1 text-[10px] font-medium tracking-tight sm:text-[10.5px]", sub)}>
         Transforming Lives. Together.
       </span>
-      <span
-        className={cn(
-          "mt-0.5 text-[8.5px] font-normal tracking-tight",
-          sub,
-          !dark && "hidden sm:block"
-        )}
-      >
+      <span className={cn("mt-0.5 text-[10px] font-semibold tracking-tight sm:text-[11px]", sub)}>
         An Initiative of Association of Muslim Professionals
       </span>
     </Link>

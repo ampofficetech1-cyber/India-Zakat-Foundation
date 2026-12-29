@@ -5,11 +5,11 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 
 export function FaqSection() {
   return (
-    <section id="faq" className="py-20 sm:py-28">
+    <section id="faq" className="py-12 sm:py-16">
       <div className="container-page">
         <SectionHeading eyebrow="Got questions?" title="Frequently asked questions" />
 
-        <Reveal className="mx-auto mt-12 max-w-2xl">
+        <Reveal className="mx-auto mt-8 max-w-2xl">
           <Accordion type="single" collapsible className="space-y-3">
             {faqs.map((faq) => (
               <AccordionItem key={faq.id} value={faq.id}>

@@ -288,7 +288,7 @@ export function RaiseCausePhone({
     <div className="relative w-full max-w-[295px]">
       <div
         aria-hidden
-        className="pointer-events-none absolute -inset-6 rounded-[3.5rem] bg-primary/15 blur-2xl"
+        className="pointer-events-none absolute -inset-6 rounded-[3.5rem] bg-success/15 blur-2xl"
       />
 
       {/* Physical side buttons */}
@@ -334,8 +334,8 @@ export function RaiseCausePhone({
                       className={cn(
                         "flex h-5 w-5 items-center justify-center rounded-full text-[10px] font-bold transition-all",
                         activeStep === idx
-                          ? "bg-primary text-primary-foreground shadow-soft"
-                          : "border border-white/25 text-white/60 hover:border-white/50"
+                          ? "bg-success text-white shadow-soft"
+                          : "border border-white/25 text-white/70 hover:border-white/50"
                       )}
                     >
                       {idx + 1}

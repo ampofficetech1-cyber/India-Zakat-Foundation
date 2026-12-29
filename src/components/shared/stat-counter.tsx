@@ -23,7 +23,7 @@ export function StatCounter({
         {formatNumber(animated, compact)}
         {compact && "+"}
       </div>
-      <div className="mt-2 text-xs font-semibold uppercase tracking-wide text-white/60 sm:text-sm">
+      <div className="mt-2 text-sm font-semibold uppercase tracking-wide text-white/80">
         {label}
       </div>
     </div>

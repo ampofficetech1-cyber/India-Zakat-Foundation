@@ -22,7 +22,7 @@ export function GallerySection() {
   const [active, setActive] = React.useState<(typeof GALLERY_ITEMS)[number] | null>(null);
 
   return (
-    <section className="bg-muted/40 py-20 sm:py-28">
+    <section className="bg-muted/40 py-12 sm:py-16">
       <div className="container-page">
         <SectionHeading
           eyebrow="Moments of impact"
@@ -30,7 +30,7 @@ export function GallerySection() {
           description="Snapshots from field verifications, ration drives, and classrooms supported by your Zakat."
         />
 
-        <div className="mt-12 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+        <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
           {GALLERY_ITEMS.map((item, i) => (
             <Reveal key={item.id} delay={(i % 4) * 0.05}>
               <button

@@ -233,6 +233,7 @@
   --background: var(--brand-grey);
   --secondary: var(--brand-dark);
   --secondary-foreground: var(--brand-white);
+  --muted-foreground: #475569;
   --accent: color-mix(in srgb, var(--brand-gold) 12%, var(--brand-white));
   --radius: 0.75rem;
 }
@@ -322,6 +323,12 @@
 }
 .public-site [data-slot="button"][data-variant="outline"]:not(:hover) {
   background-color: transparent;
+}
+.public-site [data-slot="input"] {
+  height: 2.75rem;
+  border-radius: 0.75rem;
+  padding-inline: 1rem;
+  font-size: 0.9375rem;
 }
 
 @layer utilities {

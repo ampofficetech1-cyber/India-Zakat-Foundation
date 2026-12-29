@@ -22,7 +22,7 @@ export function RaiseACause() {
   }, []);
 
   return (
-    <section id="raise-a-cause" className="scroll-mt-20 bg-muted/40 py-20 sm:py-28">
+    <section id="raise-a-cause" className="scroll-mt-20 bg-muted/40 py-12 sm:py-16">
       <div className="container-page">
         <SectionHeading
           eyebrow="For seekers & NGOs"
@@ -30,7 +30,7 @@ export function RaiseACause() {
           description="Follow our transparent 5-step application — save drafts anytime and submit for verification."
         />
 
-        <div className="mx-auto mt-14 grid max-w-5xl grid-cols-1 items-center gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
+        <div className="mx-auto mt-10 grid max-w-5xl grid-cols-1 items-center gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-14">
           {/* Left: vertical stepped timeline matching the real 5-tab wizard */}
           <div className="flex flex-col">
             {raiseACauseSteps.map((step, i) => {

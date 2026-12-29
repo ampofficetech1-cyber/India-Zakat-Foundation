@@ -19,11 +19,11 @@ const stories = causes.filter((c) => c.raised / c.goal > 0.7).slice(0, 5);
 
 export function SuccessStories() {
   return (
-    <section className="bg-muted/40 py-20 sm:py-28">
+    <section className="bg-muted/40 py-12 sm:py-16">
       <div className="container-page">
         <SectionHeading title="Success Stories" />
 
-        <Reveal className="mx-auto mt-12 max-w-6xl md:px-14">
+        <Reveal className="mx-auto mt-8 max-w-6xl md:px-14">
           <Carousel opts={{ align: "start", loop: true }}>
             <CarouselContent>
               {stories.map((story) => (

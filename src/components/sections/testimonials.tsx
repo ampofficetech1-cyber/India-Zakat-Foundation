@@ -12,11 +12,11 @@ import { Reveal } from "@/components/shared/reveal";
 
 export function Testimonials() {
   return (
-    <section className="py-20 sm:py-28">
+    <section className="py-12 sm:py-16">
       <div className="container-page">
         <SectionHeading eyebrow="Donor voices" title="Trusted by thousands of givers" />
 
-        <Carousel opts={{ align: "start", loop: true }} className="mt-12">
+        <Carousel opts={{ align: "start", loop: true }} className="mt-8">
           <CarouselContent className="-ml-6">
             {testimonials.map((t, i) => (
               <CarouselItem

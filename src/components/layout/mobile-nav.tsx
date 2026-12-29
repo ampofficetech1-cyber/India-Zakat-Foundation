@@ -43,6 +43,16 @@ export function MobileNav() {
 
         <div className="mt-4 flex flex-col gap-2">
           <SheetClose asChild>
+            <Button asChild>
+              <Link href="/causes">Donate Now</Link>
+            </Button>
+          </SheetClose>
+          <SheetClose asChild>
+            <Button variant="outline" asChild>
+              <Link href="/raise-cause">Raise a Cause</Link>
+            </Button>
+          </SheetClose>
+          <SheetClose asChild>
             <Button variant="outline" asChild>
               <Link href="/dashboard">User Portal</Link>
             </Button>
@@ -53,12 +63,7 @@ export function MobileNav() {
             </Button>
           </SheetClose>
           <SheetClose asChild>
-            <Button asChild>
-              <Link href="/raise-cause">Raise a Cause</Link>
-            </Button>
-          </SheetClose>
-          <SheetClose asChild>
-            <Button asChild>
+            <Button variant="outline" asChild>
               <Link href="/signup">Sign Up</Link>
             </Button>
           </SheetClose>
