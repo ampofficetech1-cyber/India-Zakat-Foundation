@@ -284,3 +284,104 @@ export const homeCategories: Category[] = homeCategoryOverrides.map((item) => {
     causeCount: base?.causeCount ?? 0,
   };
 });
+
+export const successStories = [
+  {
+    id: "ss-6",
+    title: "Your Generosity Helped Ishtekhar Move Towards Financial Independence",
+    image: "/images/success-stories/ishtekhar.jpg",
+    amountRaised: "₹1,00,105",
+    paragraphs: [
+      "Mohd Ishtekhar is a hardworking young man who carries the responsibility of supporting his entire family. With an ageing and ailing father, a mother working as a house help, and two younger sisters still studying, meeting the family's daily needs was a constant struggle.",
+      "Ishtekhar relied on odd jobs to earn a living, but the uncertain income made it difficult to provide for his family. He wished to build a more secure future for them and dreamed of purchasing an E-Rickshaw so he could earn a stable and dignified livelihood.",
+      "His dream received a helping hand through IndiaZakat.com. Generous donors came together and contributed ₹1,00,105, successfully completing his cause and bringing him closer to his goal.",
+      "For Ishtekhar, this support represents an opportunity to move beyond the uncertainty of daily labour and work towards a more dependable source of income. It also brings him closer to his wish of providing his parents and sisters with a more secure future.",
+    ],
+    closing:
+      "Your contributions have helped turn Ishtekhar's hope for a dignified livelihood into a step towards reality. A heartfelt thank you to every donor who believed in his journey.",
+  },
+  {
+    id: "ss-1",
+    title: "When Little Zofiya Needed Help, You Stepped Forward",
+    image: "/images/success-stories/zofiya.jpg",
+    amountRaised: "₹3,00,000",
+    paragraphs: [
+      "For eight long years, little Zofiya from Thane, Maharashtra, has been unable to walk due to blocked nerves in both her legs. While other children her age play, run and enjoy their childhood, Zofiya has spent her days bedridden, facing pain and immobility.",
+      "Her prolonged condition also led to painful bedsores, making her struggle even harder. Her father, who works as an Uber driver, found it difficult to manage her medical expenses while supporting the family.",
+      "But when Zofiya needed help, you stepped forward. Through IndiaZakat.com, generous donors came together and contributed ₹3,00,000, successfully completing her cause.",
+      "Your generosity has provided much-needed financial support for Zofiya's medical needs and brought relief and hope to her family.",
+    ],
+    closing:
+      "Your Zakat has reminded Zofiya's family that they are not alone in their difficult journey. Thank you for standing with little Zofiya and turning compassion into meaningful support.",
+  },
+  {
+    id: "ss-2",
+    title: "Together, We Stood by Sheik Munas in His Fight Against Cancer",
+    image: "/images/success-stories/sheik-munas.jpg",
+    amountRaised: "₹1,79,472",
+    paragraphs: [
+      "At just 32, Sheik Munas Rahuman from Chennai was diagnosed with Acute Leukemia, a serious form of blood and bone marrow cancer. As the only earning member of his family, his illness brought immense emotional and financial hardship to his loved ones.",
+      "With chemotherapy and continuous medical treatment required, the family faced an extremely difficult time, struggling to manage the cost of his treatment while standing by him in his fight against cancer.",
+      "But Munas was not alone. Through IndiaZakat.com, compassionate donors came forward to support him, raising ₹1,79,472 towards his medical treatment.",
+      "Your generosity brought much-needed financial relief and gave his family hope and strength during this challenging journey.",
+    ],
+    closing:
+      "Your Zakat became a source of support for Sheik Munas when he needed it most. Thank you for coming together and reminding his family that they are not alone.",
+  },
+  {
+    id: "ss-3",
+    title: "An Orphan's Dream of Becoming a Doctor, Made Stronger by Your Support",
+    image: "/images/success-stories/fariyal.jpg",
+    amountRaised: "₹1,00,000",
+    paragraphs: [
+      "Fariyal Salman Khan from Lucknow, Uttar Pradesh, is an orphan pursuing her second year of Bachelor of Ayurvedic Medicine and Surgery (BAMS) at I.A.M.S. Despite losing her father, she has remained determined to continue her education and fulfil her dream of becoming a doctor.",
+      "However, her family's financial circumstances made it difficult to manage her college fees. Their only source of income comes from tuition classes, which is insufficient to meet her educational expenses. Continuing her medical studies without financial assistance had become a major challenge.",
+      "But Fariyal's dream found support through IndiaZakat.com. Generous donors came forward and contributed ₹1,00,000, successfully completing her cause and supporting her second-year education.",
+      "For Fariyal, this support is more than financial assistance; it is an opportunity to continue pursuing the profession she dreams of. She hopes to become a doctor one day and use her knowledge to serve those in need.",
+    ],
+    closing:
+      "Behind every dream is a story of determination. Your generosity has helped Fariyal continue writing hers, bringing her one step closer to becoming the doctor she aspires to be.",
+  },
+  {
+    id: "ss-4",
+    title: "A Childhood of Courage, A Community of Compassion – Muskan's Story",
+    image: "/images/success-stories/muskan.jpg",
+    amountRaised: "₹4,04,250",
+    paragraphs: [
+      "At just 16, Muskan Mubarak Shaikh from Naldurg, Osmanabad, has spent almost her entire life battling Thalassemia Major. Diagnosed when she was only three months old, she has endured regular blood transfusions and medication for over 16 years.",
+      "Her doctors recommended a Bone Marrow Transplant (BMT), offering her hope for a healthier future. However, her family struggled to arrange the funds needed for the treatment. Her father, a daily-wage labourer earning a modest income, found it difficult to bear the financial burden.",
+      "But Muskan's struggle did not go unnoticed. Through IndiaZakat.com, generous donors came forward and contributed ₹4,04,250, successfully completing her cause.",
+      "Your kindness brought hope to Muskan and her family, helping them move one step closer to the treatment she desperately needed.",
+    ],
+    closing:
+      "Your Zakat has shown that when people come together with compassion, they can bring hope to someone else's life. Thank you for standing with Muskan and being part of her journey.",
+  },
+  {
+    id: "ss-5",
+    title: "Your Support Kept Kathija's Educational Dreams Alive",
+    image: "/images/success-stories/kathija.jpg",
+    amountRaised: "₹75,000",
+    paragraphs: [
+      "P.M. Kathija from Vellore, Tamil Nadu, is a dedicated student pursuing her second year of B.Sc. Medical Laboratory Technology at PRANA Institute of Allied Medical Sciences. She dreams of completing her education and building a career in the healthcare field.",
+      "However, coming from a financially struggling family, continuing her studies was becoming difficult. Her father, the sole earning member of the family, struggled to manage household expenses along with her pending college fees of ₹75,000. Despite her determination to succeed, her education was at risk.",
+      "Through IndiaZakat.com, generous donors came forward and contributed ₹75,000, successfully completing her cause and helping her continue her educational journey.",
+      "For Kathija, this support means more than clearing her college fees; it means being able to pursue the career she has worked hard for. One day, she hopes to use her knowledge and skills to serve others in the healthcare field.",
+    ],
+    closing:
+      "A student's dream can become a reality when a community believes in her potential. Your contributions have helped Kathija take another step towards a future built on education, independence and service.",
+  },
+  {
+    id: "ss-7",
+    title: "When Sultana Begum Needed Support, You Stood by Her",
+    image: "/images/success-stories/sultana-begum.jpg",
+    amountRaised: "₹4,91,681",
+    paragraphs: [
+      "Sultana Begum Barbhuiya has been battling cancer since 2022. Her journey has been filled with difficult challenges, made even harder by her husband's physical disability, which left the family struggling to manage her medical and hospitalization expenses.",
+      "With limited financial resources and an urgent need for continued treatment, the family found themselves in a situation they could not overcome alone.",
+      "Through IndiaZakat.com, generous donors came together and contributed ₹4,91,681 towards Sultana's medical treatment. Their kindness brought much-needed financial relief to her family and renewed their hope during this difficult journey.",
+      "Her husband expressed his heartfelt gratitude to everyone who supported their family during this difficult time. Your kindness brought them much-needed financial relief and reminded them that they were not alone in this journey.",
+    ],
+    closing:
+      "Behind every contribution was a prayer, an act of kindness and a family receiving support when they needed it most. Sultana's family will always be grateful for the compassion shown by every donor.",
+  },
+] as const;
