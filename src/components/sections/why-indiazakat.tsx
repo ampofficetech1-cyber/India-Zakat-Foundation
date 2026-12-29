@@ -1,7 +1,11 @@
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+
 import { whyIndiaZakat } from "@/lib/data/site-content";
 import { getIcon } from "@/components/shared/icon-map";
 import { Reveal } from "@/components/shared/reveal";
 import { SectionHeading } from "@/components/shared/section-heading";
+import { Button } from "@/components/ui/button";
 
 export function WhyIndiaZakat() {
   return (
@@ -27,6 +31,17 @@ export function WhyIndiaZakat() {
             );
           })}
         </div>
+
+        <Reveal className="mt-10 flex flex-col items-center gap-4 border-t border-white/10 pt-8 text-center">
+          <p className="text-balance text-base font-medium text-white/90 sm:text-lg">
+            Join hands with us and transform a Zakat Seeker into a Zakat Giver
+          </p>
+          <Button size="lg" asChild>
+            <Link href="/causes">
+              Donate Now <ArrowRight className="h-4 w-4" />
+            </Link>
+          </Button>
+        </Reveal>
       </div>
     </section>
   );

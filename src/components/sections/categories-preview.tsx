@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
-import { categories } from "@/lib/data/categories";
+import { homeCategories } from "@/lib/data/site-content";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { CategoryCard } from "@/components/shared/category-card";
 import { Reveal } from "@/components/shared/reveal";
@@ -17,8 +17,8 @@ export function CategoriesPreview() {
           description="Every category below is reviewed by our Zakat Council for Shari'ah eligibility."
         />
 
-        <div className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-5">
-          {categories.slice(0, 5).map((c, i) => (
+        <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {homeCategories.map((c, i) => (
             <Reveal key={c.slug} delay={i * 0.06} className="h-full">
               <CategoryCard category={c} />
             </Reveal>

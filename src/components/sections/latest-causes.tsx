@@ -24,7 +24,7 @@ export function LatestCauses() {
         <SectionHeading
           eyebrow="Just added"
           title="Latest causes"
-          description="Newly verified causes recently published and ready for your support."
+          description="Causes selected specially by our team for your convenience."
         />
 
         <Reveal className="mt-8">

@@ -24,7 +24,7 @@ export function FeaturedCauses() {
         <SectionHeading
           eyebrow="Trending"
           title="Featured causes"
-          description="Verified, high-impact causes that need your support right now."
+          description="Causes selected specially by our team for your convenience."
         />
 
         <Reveal className="mt-8">

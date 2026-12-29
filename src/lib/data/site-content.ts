@@ -1,4 +1,6 @@
 import { FAQ, Partner, SiteStats, TeamMember, Testimonial } from "@/types";
+import { getCategoryBySlug } from "@/lib/data/categories";
+import type { Category } from "@/types";
 
 export const siteStats: SiteStats = {
   totalCollections: 384217650,
@@ -205,8 +207,80 @@ export const raiseACauseSteps = [
 
 export const whyIndiaZakat = [
   { icon: "ScrollText", title: "Shari'ah Compliant", description: "Every Zakat-tagged cause is reviewed by our Zakat Council." },
-  { icon: "BadgeCheck", title: "Genuine & Verified Causes", description: "Field verification and document review before any cause goes live." },
+  { icon: "BadgeCheck", title: "Genuine and Verified Causes", description: "Field verification and document review before any cause goes live." },
   { icon: "HandCoins", title: "Full Amount Disbursement", description: "100% of your donation reaches the cause you chose." },
-  { icon: "ShieldCheck", title: "Safe & Secure Payments", description: "PCI-DSS compliant gateway, encrypted end to end." },
-  { icon: "FileCheck2", title: "12A/80G Compliant", description: "Instant, valid tax receipts for every donation." },
+  { icon: "ShieldCheck", title: "Safe and Secure Payment Gateway", description: "PCI-DSS compliant gateway, encrypted end to end." },
+  { icon: "FileCheck2", title: "12A/80G Compliance", description: "Instant, valid tax receipts for every donation." },
 ];
+
+export const homeHowItWorksSteps = [
+  {
+    id: "h1",
+    title: "Raise a Cause",
+    description:
+      "Give some basic information about the applicant and cause raiser.",
+    linkLabel: "Watch the video",
+    linkHref: "https://youtu.be/AEkg49c_6fc",
+    external: true,
+  },
+  {
+    id: "h2",
+    title: "Promote the Cause",
+    description:
+      "Share the cause with family, friends, and other contacts so funds can pour in. Start promoting your cause.",
+  },
+  {
+    id: "h3",
+    title: "Make a Withdrawal",
+    description:
+      "Simply submit the beneficiary or applicant's bank details and withdraw partial or full funds.",
+    linkLabel: "Click here",
+    linkHref: "/my-withdrawals",
+    external: false,
+  },
+];
+
+const homeCategoryOverrides = [
+  {
+    slug: "education",
+    name: "Education & Scholarship Support",
+    description:
+      "Support meritorious but needy students to pursue their dreams. Poor students should not drop out of education because of weak financial condition.",
+  },
+  {
+    slug: "healthcare",
+    name: "Medical Treatment",
+    description:
+      "Support needy patients for life-threatening illnesses, conditions, or diseases. No one should suffer gravely for lack of financial support in their medical treatment.",
+  },
+  {
+    slug: "livelihood-support",
+    name: "Livelihood Support",
+    description:
+      "Support individuals (preferably women and elderly people) with initial capital to start a small source of livelihood for themselves, mainly focusing on people from rural areas.",
+  },
+  {
+    slug: "relief-fund",
+    name: "Disaster Relief",
+    description:
+      "Support those affected by natural calamities who have lost their near ones, homes, or livelihoods. Help them return to normal life through rehabilitation.",
+  },
+  {
+    slug: "orphan-support",
+    name: "Orphan Support",
+    description:
+      "Support the educational and other expenses of needy orphan children so the child is not deprived of even the basic needs for want of a guardian.",
+  },
+] as const;
+
+export const homeCategories: Category[] = homeCategoryOverrides.map((item) => {
+  const base = getCategoryBySlug(item.slug);
+  return {
+    slug: item.slug,
+    name: item.name as Category["name"],
+    description: item.description,
+    icon: base?.icon ?? "Heart",
+    accent: base?.accent ?? "#16734B",
+    causeCount: base?.causeCount ?? 0,
+  };
+});

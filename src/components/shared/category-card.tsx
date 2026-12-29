@@ -29,10 +29,9 @@ export function CategoryCard({ category, className }: { category: Category; clas
           <p className="mt-1 text-sm leading-snug text-muted-foreground sm:mt-1.5 sm:flex-1">
             {category.description}
           </p>
-          <div className="mt-2.5 flex items-center justify-between text-xs font-semibold sm:mt-4">
-            <span className="whitespace-nowrap text-muted-foreground">{category.causeCount} causes</span>
-            <span className="hidden items-center gap-1 text-success opacity-0 transition-opacity group-hover:opacity-100 sm:inline-flex">
-              Explore <ArrowRight className="h-3.5 w-3.5" />
+          <div className="mt-2.5 flex items-center text-xs font-semibold sm:mt-4">
+            <span className="inline-flex items-center gap-1 text-success">
+              Know more <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
             </span>
           </div>
         </div>
