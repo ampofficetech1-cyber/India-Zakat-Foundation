@@ -16,20 +16,20 @@ export function Testimonials() {
       <div className="container-page">
         <SectionHeading eyebrow="Donor voices" title="Trusted by thousands of givers" />
 
-        <Carousel opts={{ align: "start", loop: true }} className="mt-8">
-          <CarouselContent className="-ml-6">
-            {testimonials.map((t, i) => (
-              <CarouselItem
-                key={t.id}
-                className="basis-[88%] pl-6 sm:basis-1/2 lg:basis-1/3"
-              >
-                <Reveal delay={i * 0.06}>
+        <Reveal className="mt-8">
+          <Carousel opts={{ align: "start", loop: true }}>
+            <CarouselContent className="-ml-6">
+              {testimonials.map((t) => (
+                <CarouselItem
+                  key={t.id}
+                  className="basis-[88%] pl-6 sm:basis-1/2 lg:basis-1/3"
+                >
                   <TestimonialCard testimonial={t} />
-                </Reveal>
-              </CarouselItem>
-            ))}
-          </CarouselContent>
-        </Carousel>
+                </CarouselItem>
+              ))}
+            </CarouselContent>
+          </Carousel>
+        </Reveal>
       </div>
     </section>
   );

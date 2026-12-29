@@ -27,25 +27,25 @@ export function FeaturedCauses() {
           description="Verified, high-impact causes that need your support right now."
         />
 
-        <Carousel opts={{ align: "start", loop: false, dragFree: true }} className="mt-8">
-          <div className="mb-4 flex justify-center gap-2 sm:justify-end">
-            <CarouselPrevious className="static h-9 w-9 translate-y-0" />
-            <CarouselNext className="static h-9 w-9 translate-y-0" />
-          </div>
+        <Reveal className="mt-8">
+          <Carousel opts={{ align: "start", loop: false, dragFree: true }}>
+            <div className="mb-4 flex justify-center gap-2 sm:justify-end">
+              <CarouselPrevious className="static h-9 w-9 translate-y-0" />
+              <CarouselNext className="static h-9 w-9 translate-y-0" />
+            </div>
 
-          <CarouselContent className="-ml-4 items-stretch">
-            {featured.map((cause, i) => (
-              <CarouselItem
-                key={cause.id}
-                className="flex basis-[85%] pl-4 sm:basis-1/2 lg:basis-1/4"
-              >
-                <Reveal delay={i * 0.06} className="h-full w-full">
-                  <CauseCard cause={cause} />
-                </Reveal>
-              </CarouselItem>
-            ))}
-          </CarouselContent>
-        </Carousel>
+            <CarouselContent className="-ml-4 items-stretch">
+              {featured.map((cause) => (
+                <CarouselItem
+                  key={cause.id}
+                  className="flex basis-[85%] pl-4 sm:basis-1/2 lg:basis-1/4"
+                >
+                  <CauseCard cause={cause} className="w-full" />
+                </CarouselItem>
+              ))}
+            </CarouselContent>
+          </Carousel>
+        </Reveal>
 
         <div className="mt-8 flex justify-center">
           <Button variant="outline" size="lg" asChild>
