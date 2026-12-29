@@ -340,7 +340,7 @@ import * as React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, BadgeCheck, HeartHandshake, ShieldCheck, Sparkles } from "lucide-react";
+import { ArrowRight, BadgeCheck, FileCheck2, HandCoins, HeartHandshake, ScrollText, Sparkles } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { formatINR, percentFunded } from "@/lib/utils";
@@ -358,6 +358,14 @@ const TICKER = [
 ];
 
 const AVATAR_SEEDS = ["farhana", "imran", "ayesha", "salim"];
+
+const TRUST_BADGES = [
+  { icon: ScrollText, label: "Shari'ah Compliant" },
+  { icon: BadgeCheck, label: "Genuine & Verified Causes" },
+  { icon: HeartHandshake, label: "Full Amount Disbursement" },
+  { icon: HandCoins, label: "0% Platform Fees" },
+  { icon: FileCheck2, label: "12A/80G Compliance" },
+];
 
 const MARQUEE_ITEMS = [
   "Education",
@@ -488,18 +496,6 @@ export function Hero() {
               <br />
               with their Zakat every year
             </p>
-          </div>
-
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2.5 text-white/85 lg:justify-start">
-            <div className="flex items-center gap-2 text-xs font-medium sm:text-sm">
-              <ShieldCheck className="h-4 w-4 text-success" /> 12A/80G Compliant
-            </div>
-            <div className="flex items-center gap-2 text-xs font-medium sm:text-sm">
-              <BadgeCheck className="h-4 w-4 text-success" /> Shari'ah Reviewed
-            </div>
-            <div className="flex items-center gap-2 text-xs font-medium sm:text-sm">
-              <HeartHandshake className="h-4 w-4 text-success" /> 100% to the cause
-            </div>
           </div>
         </motion.div>
 
@@ -687,6 +683,21 @@ export function Hero() {
             </div>
           </motion.div>
         </motion.div>
+      </div>
+
+      {/* single-line trust bar */}
+      <div className="relative border-t border-white/10 py-3.5">
+        <div className="container-page flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-white/85 lg:flex-nowrap lg:justify-between">
+          {TRUST_BADGES.map(({ icon: Icon, label }) => (
+            <div
+              key={label}
+              className="flex items-center gap-2 whitespace-nowrap text-xs font-medium sm:text-sm"
+            >
+              <Icon className="h-4 w-4 shrink-0 text-success" />
+              <span>{label}</span>
+            </div>
+          ))}
+        </div>
       </div>
 
       {/* scrolling category marquee ribbon */}
