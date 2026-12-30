@@ -26,13 +26,13 @@ export function AuditViewer() {
         />
 
         <Reveal className="mx-auto mt-10 max-w-5xl">
-          <Tabs defaultValue={auditReports[0].id} className="gap-5">
-            <TabsList className="h-auto w-full flex-wrap justify-start gap-1.5 rounded-2xl bg-muted p-1.5 sm:justify-center">
+          <Tabs defaultValue={auditReports[0].id} className="gap-4">
+            <TabsList className="mb-2 h-auto! w-full flex-wrap justify-center gap-1.5 rounded-2xl bg-muted p-1.5">
               {auditReports.map((report) => (
                 <TabsTrigger
                   key={report.id}
                   value={report.id}
-                  className="flex-none rounded-xl px-3.5 py-2 text-xs font-semibold data-[state=active]:bg-card data-[state=active]:text-foreground data-[state=active]:shadow-soft sm:text-sm"
+                  className="h-auto! flex-none rounded-xl px-3 py-1.5 text-xs font-semibold data-[state=active]:bg-card data-[state=active]:text-foreground data-[state=active]:shadow-soft sm:px-3.5 sm:py-2 sm:text-sm"
                 >
                   {report.tabLabel}
                 </TabsTrigger>
