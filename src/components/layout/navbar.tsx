@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { getIcon } from "@/components/shared/icon-map";
 import {
   Bell,
+  BookOpenText,
   Building2,
   Calculator,
   Calendar,
@@ -58,7 +59,7 @@ import { MobileNav } from "@/components/layout/mobile-nav";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
 
 const aboutIcons = [Compass, ShieldCheck, ClipboardCheck, FileCheck2, Building2];
-const exploreIcons = [HeartHandshake, Calculator, Phone, HelpCircle, Users, Calendar];
+const exploreIcons = [HeartHandshake, Calculator, Phone, HelpCircle, BookOpenText, Users, Calendar];
 
 export function Navbar() {
   const router = useRouter();

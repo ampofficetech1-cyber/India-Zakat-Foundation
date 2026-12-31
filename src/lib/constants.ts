@@ -67,6 +67,11 @@ export const EXPLORE_NAV = [
     description: "108 curated Shariah Q&As & scholarly rulings",
   },
   {
+    label: "Articles on Zakat",
+    href: "/explore/articles-on-zakat",
+    description: "109 curated research papers & Zakat insights",
+  },
+  {
     label: "Volunteer with Us",
     href: "/explore/volunteer-with-us",
     description: "Join our volunteer team or IZC internship",
