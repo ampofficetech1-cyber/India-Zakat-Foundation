@@ -29,6 +29,11 @@ export const ABOUT_NAV = [
     description: "Governance, verification & 0% fees",
   },
   {
+    label: "Our Process",
+    href: "/about/our-process",
+    description: "Cause approval workflow & required documents",
+  },
+  {
     label: "Audit Reports",
     href: "/about/audit-reports",
     description: "Annual balance sheets & auditor reports",

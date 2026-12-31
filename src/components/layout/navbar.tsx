@@ -9,6 +9,7 @@ import {
   Building2,
   Calculator,
   Calendar,
+  ClipboardCheck,
   Compass,
   FileCheck2,
   HeartHandshake,
@@ -55,7 +56,7 @@ import { Logo } from "@/components/shared/logo";
 import { MobileNav } from "@/components/layout/mobile-nav";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
 
-const aboutIcons = [Compass, ShieldCheck, FileCheck2, Building2];
+const aboutIcons = [Compass, ShieldCheck, ClipboardCheck, FileCheck2, Building2];
 const exploreIcons = [HeartHandshake, Calculator, Phone, Users, Calendar];
 
 export function Navbar() {
