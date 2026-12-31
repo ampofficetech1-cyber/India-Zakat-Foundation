@@ -18,6 +18,7 @@ import {
   ShieldCheck,
   UserPlus,
   UserRound,
+  Users,
 } from "lucide-react";
 
 import { ABOUT_NAV, EXPLORE_NAV } from "@/lib/constants";
@@ -54,7 +55,7 @@ import { MobileNav } from "@/components/layout/mobile-nav";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
 
 const aboutIcons = [Compass, ShieldCheck, FileCheck2, Building2];
-const exploreIcons = [HeartHandshake, Calculator, Phone];
+const exploreIcons = [HeartHandshake, Calculator, Phone, Users];
 
 export function Navbar() {
   const router = useRouter();

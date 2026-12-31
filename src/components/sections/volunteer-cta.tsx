@@ -36,9 +36,8 @@ export function VolunteerCta() {
             </p>
 
             <div className="relative mt-6 flex flex-col justify-center gap-3 sm:flex-row">
-              {/* shortcut: document link was cut off in sheet; swap /contact once volunteer form URL is provided */}
               <Button size="lg" asChild>
-                <Link href="/contact">
+                <Link href="/explore/volunteer-with-us">
                   Click to Join <ArrowRight className="h-4 w-4" />
                 </Link>
               </Button>

@@ -56,6 +56,11 @@ export const EXPLORE_NAV = [
     href: "/explore/ulema-helpline",
     description: "Free Ramzan guidance from 9 scholars",
   },
+  {
+    label: "Volunteer with Us",
+    href: "/explore/volunteer-with-us",
+    description: "Join our volunteer team or IZC internship",
+  },
 ] as const;
 
 export const FOOTER_LINKS = {
@@ -71,7 +76,7 @@ export const FOOTER_LINKS = {
     { label: "Ulema Helpline", href: "/explore/ulema-helpline" },
     { label: "Audit Reports", href: "/about/audit-reports" },
     { label: "Zakat FAQs", href: "/how-it-works#faq" },
-    { label: "Volunteer", href: "/contact" },
+    { label: "Volunteer", href: "/explore/volunteer-with-us" },
   ],
 };
 
