@@ -61,6 +61,11 @@ export const EXPLORE_NAV = [
     href: "/explore/volunteer-with-us",
     description: "Join our volunteer team or IZC internship",
   },
+  {
+    label: "Zakat Conference 2026",
+    href: "/explore/zakat-conference",
+    description: "International Zakat Conference with AMP & AMU",
+  },
 ] as const;
 
 export const FOOTER_LINKS = {
