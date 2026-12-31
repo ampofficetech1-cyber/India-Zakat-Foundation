@@ -143,6 +143,6 @@ export const whyClosingCta = {
   headingLine2: "Trust is a Responsibility.",
   description:
     "IndiaZakat combines faith, compliance, and professional governance so your Zakat fulfills both its spiritual and social purpose. When you give through IndiaZakat, you're not just fulfilling an obligation — you're participating in a system built on integrity and transparency.",
-  primaryCta: { label: "Calculate your Zakat Today", href: "/login" },
+  primaryCta: { label: "Calculate your Zakat Today", href: "/explore/zakat-calculator" },
   secondaryCta: { label: "Explore Active Causes", href: "/causes" },
 } as const;

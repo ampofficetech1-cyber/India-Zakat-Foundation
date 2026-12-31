@@ -93,9 +93,8 @@ export function GovernanceAndFocus() {
                 Secure. Shariah-Compliant. Zero Commission.
               </p>
               <div className="relative mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-                {/* shortcut: no /zakat-calculator route yet; swap href once calculator page is added */}
                 <Button size="lg" asChild>
-                  <Link href="/login">
+                  <Link href="/explore/zakat-calculator">
                     <Calculator className="h-4 w-4" /> Calculate your Zakat
                   </Link>
                 </Button>
