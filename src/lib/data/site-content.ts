@@ -54,7 +54,7 @@ export const faqs: FAQ[] = [
     group: "Zakat Basics",
     question: "How is my Zakat calculated?",
     answer:
-      "Zakat is generally 2.5% of qualifying wealth held for one lunar year above the nisab threshold. Our Zakat calculator (available after login) walks you through savings, gold, business assets, and liabilities to estimate your due amount.",
+      "Zakat is generally 2.5% of qualifying wealth held for one lunar year above the nisab threshold. Our free Zakat Calculator under Explore walks you through gold, silver, cash, investments, business assets, and liabilities to estimate your exact due amount.",
   },
   {
     id: "f2",

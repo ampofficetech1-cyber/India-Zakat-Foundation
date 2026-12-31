@@ -17,6 +17,47 @@ export const MAIN_NAV = [
   { label: "Explore", href: "/causes" },
 ] as const;
 
+export const ABOUT_NAV = [
+  {
+    label: "Who We Are",
+    href: "/about/who-we-are",
+    description: "Our mission, journey & Zakat model",
+  },
+  {
+    label: "Why IndiaZakat",
+    href: "/about/why-indiazakat",
+    description: "Governance, verification & 0% fees",
+  },
+  {
+    label: "Audit Reports",
+    href: "/about/audit-reports",
+    description: "Annual balance sheets & auditor reports",
+  },
+  {
+    label: "About Us",
+    href: "/about",
+    description: "Overview & Zakat Council leadership",
+  },
+] as const;
+
+export const EXPLORE_NAV = [
+  {
+    label: "All Causes",
+    href: "/causes",
+    description: "Browse verified Zakat & Sadaqah causes",
+  },
+  {
+    label: "Zakat Calculator",
+    href: "/explore/zakat-calculator",
+    description: "Calculate your 2.5% annual obligation",
+  },
+  {
+    label: "Ulema Zakat Helpline",
+    href: "/explore/ulema-helpline",
+    description: "Free Ramzan guidance from 9 scholars",
+  },
+] as const;
+
 export const FOOTER_LINKS = {
   explore: [
     { label: "Terms of Use", href: "/terms" },
@@ -26,9 +67,9 @@ export const FOOTER_LINKS = {
     { label: "Our Policies", href: "/policies" },
   ],
   library: [
-    { label: "Zakat Principles", href: "/about#zakat-principles" },
-    { label: "Zakat Givers", href: "/causes" },
-    { label: "Affiliations", href: "/about#affiliations" },
+    { label: "Zakat Calculator", href: "/explore/zakat-calculator" },
+    { label: "Ulema Helpline", href: "/explore/ulema-helpline" },
+    { label: "Audit Reports", href: "/about/audit-reports" },
     { label: "Zakat FAQs", href: "/how-it-works#faq" },
     { label: "Volunteer", href: "/contact" },
   ],

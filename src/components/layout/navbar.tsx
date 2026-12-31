@@ -4,9 +4,23 @@ import * as React from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { getIcon } from "@/components/shared/icon-map";
-import { Bell, LayoutDashboard, LogIn, Search, UserPlus, UserRound } from "lucide-react";
+import {
+  Bell,
+  Building2,
+  Calculator,
+  Compass,
+  FileCheck2,
+  HeartHandshake,
+  LayoutDashboard,
+  LogIn,
+  Phone,
+  Search,
+  ShieldCheck,
+  UserPlus,
+  UserRound,
+} from "lucide-react";
 
-import { MAIN_NAV } from "@/lib/constants";
+import { ABOUT_NAV, EXPLORE_NAV } from "@/lib/constants";
 import { categories } from "@/lib/data/categories";
 import { causes } from "@/lib/data/causes";
 import { cn } from "@/lib/utils";
@@ -39,6 +53,9 @@ import { Logo } from "@/components/shared/logo";
 import { MobileNav } from "@/components/layout/mobile-nav";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
 
+const aboutIcons = [Compass, ShieldCheck, FileCheck2, Building2];
+const exploreIcons = [HeartHandshake, Calculator, Phone];
+
 export function Navbar() {
   const router = useRouter();
   const [scrolled, setScrolled] = React.useState(false);
@@ -70,18 +87,90 @@ export function Navbar() {
 
         <NavigationMenu className="hidden lg:flex">
           <NavigationMenuList>
-            {MAIN_NAV.map((item) => (
-              <NavigationMenuItem key={item.href}>
-                <NavigationMenuLink asChild>
-                  <Link
-                    href={item.href}
-                    className="inline-flex h-10 items-center rounded-full px-4 text-sm font-medium text-foreground/80 transition-colors hover:bg-muted hover:text-foreground"
-                  >
-                    {item.label}
-                  </Link>
-                </NavigationMenuLink>
-              </NavigationMenuItem>
-            ))}
+            <NavigationMenuItem>
+              <NavigationMenuLink asChild>
+                <Link
+                  href="/"
+                  className="inline-flex h-10 items-center rounded-full px-4 text-sm font-medium text-foreground/80 transition-colors hover:bg-muted hover:text-foreground"
+                >
+                  Home
+                </Link>
+              </NavigationMenuLink>
+            </NavigationMenuItem>
+
+            <NavigationMenuItem>
+              <NavigationMenuTrigger>About Us</NavigationMenuTrigger>
+              <NavigationMenuContent>
+                <div className="grid w-[460px] grid-cols-1 gap-1 p-3">
+                  {ABOUT_NAV.map((item, i) => {
+                    const Icon = aboutIcons[i] ?? Building2;
+                    return (
+                      <NavigationMenuLink asChild key={item.href}>
+                        <Link
+                          href={item.href}
+                          className="flex items-start gap-3 rounded-xl p-3 transition-colors hover:bg-muted"
+                        >
+                          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-success/10 text-success">
+                            <Icon className="h-4.5 w-4.5" />
+                          </span>
+                          <span>
+                            <span className="block text-sm font-semibold text-foreground">
+                              {item.label}
+                            </span>
+                            <span className="block text-xs text-muted-foreground">
+                              {item.description}
+                            </span>
+                          </span>
+                        </Link>
+                      </NavigationMenuLink>
+                    );
+                  })}
+                </div>
+              </NavigationMenuContent>
+            </NavigationMenuItem>
+
+            <NavigationMenuItem>
+              <NavigationMenuLink asChild>
+                <Link
+                  href="/how-it-works"
+                  className="inline-flex h-10 items-center rounded-full px-4 text-sm font-medium text-foreground/80 transition-colors hover:bg-muted hover:text-foreground"
+                >
+                  How It Works
+                </Link>
+              </NavigationMenuLink>
+            </NavigationMenuItem>
+
+            <NavigationMenuItem>
+              <NavigationMenuTrigger>Explore</NavigationMenuTrigger>
+              <NavigationMenuContent>
+                <div className="grid w-[420px] grid-cols-1 gap-1 p-3">
+                  {EXPLORE_NAV.map((item, i) => {
+                    const Icon = exploreIcons[i] ?? Compass;
+                    return (
+                      <NavigationMenuLink asChild key={item.href}>
+                        <Link
+                          href={item.href}
+                          className="flex items-start gap-3 rounded-xl p-3 transition-colors hover:bg-muted"
+                        >
+                          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-success/10 text-success">
+                            <Icon className="h-4.5 w-4.5" />
+                          </span>
+                          <span>
+                            <span className="block text-sm font-semibold text-foreground">
+                              {item.label}
+                            </span>
+                            <span className="block text-xs text-muted-foreground">
+                              {item.description}
+                            </span>
+                          </span>
+                        </Link>
+                      </NavigationMenuLink>
+                    );
+                  })}
+                </div>
+              </NavigationMenuContent>
+            </NavigationMenuItem>
+
             <NavigationMenuItem>
               <NavigationMenuTrigger>Category</NavigationMenuTrigger>
               <NavigationMenuContent>
@@ -147,6 +236,20 @@ export function Navbar() {
                       <span className="text-xs text-muted-foreground">
                         {c.category} · {c.location}
                       </span>
+                    </div>
+                  </CommandItem>
+                ))}
+              </CommandGroup>
+              <CommandGroup heading="Pages & Tools">
+                {[...ABOUT_NAV, ...EXPLORE_NAV].map((page) => (
+                  <CommandItem
+                    key={page.href}
+                    value={`${page.label} ${page.description}`}
+                    onSelect={() => navigateFromSearch(page.href)}
+                  >
+                    <div className="flex flex-col">
+                      <span className="text-sm font-medium">{page.label}</span>
+                      <span className="text-xs text-muted-foreground">{page.description}</span>
                     </div>
                   </CommandItem>
                 ))}
