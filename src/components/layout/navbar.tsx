@@ -13,6 +13,7 @@ import {
   Compass,
   FileCheck2,
   HeartHandshake,
+  HelpCircle,
   LayoutDashboard,
   LogIn,
   Phone,
@@ -57,7 +58,7 @@ import { MobileNav } from "@/components/layout/mobile-nav";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
 
 const aboutIcons = [Compass, ShieldCheck, ClipboardCheck, FileCheck2, Building2];
-const exploreIcons = [HeartHandshake, Calculator, Phone, Users, Calendar];
+const exploreIcons = [HeartHandshake, Calculator, Phone, HelpCircle, Users, Calendar];
 
 export function Navbar() {
   const router = useRouter();

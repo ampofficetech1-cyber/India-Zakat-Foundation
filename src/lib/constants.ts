@@ -62,6 +62,11 @@ export const EXPLORE_NAV = [
     description: "Free Ramzan guidance from 9 scholars",
   },
   {
+    label: "Questions on Zakat",
+    href: "/explore/questions-on-zakat",
+    description: "108 curated Shariah Q&As & scholarly rulings",
+  },
+  {
     label: "Volunteer with Us",
     href: "/explore/volunteer-with-us",
     description: "Join our volunteer team or IZC internship",
