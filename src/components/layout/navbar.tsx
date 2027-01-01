@@ -20,6 +20,7 @@ import {
   Phone,
   Search,
   ShieldCheck,
+  Trophy,
   UserPlus,
   UserRound,
   Users,
@@ -59,7 +60,7 @@ import { MobileNav } from "@/components/layout/mobile-nav";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
 
 const aboutIcons = [Compass, ShieldCheck, ClipboardCheck, FileCheck2, Building2];
-const exploreIcons = [HeartHandshake, Calculator, Phone, HelpCircle, BookOpenText, Users, Calendar];
+const exploreIcons = [HeartHandshake, Calculator, Phone, HelpCircle, BookOpenText, Trophy, Users, Calendar];
 
 export function Navbar() {
   const router = useRouter();
@@ -87,16 +88,16 @@ export function Navbar() {
           : "border-transparent bg-background"
       )}
     >
-      <div className="container-page flex h-18 items-center justify-between gap-4 py-3">
-        <Logo />
+      <div className="container-page flex h-18 items-center justify-between gap-2 py-3 2xl:gap-4">
+        <Logo className="shrink-0 whitespace-nowrap" />
 
-        <NavigationMenu className="hidden lg:flex">
-          <NavigationMenuList>
+        <NavigationMenu className="hidden xl:flex">
+          <NavigationMenuList className="gap-0.5 2xl:gap-1">
             <NavigationMenuItem>
               <NavigationMenuLink asChild>
                 <Link
                   href="/"
-                  className="inline-flex h-10 items-center rounded-full px-4 text-sm font-medium text-foreground/80 transition-colors hover:bg-muted hover:text-foreground"
+                  className="inline-flex h-10 items-center whitespace-nowrap rounded-full px-2.5 text-sm font-medium text-foreground/80 transition-colors hover:bg-muted hover:text-foreground 2xl:px-3.5"
                 >
                   Home
                 </Link>
@@ -104,7 +105,7 @@ export function Navbar() {
             </NavigationMenuItem>
 
             <NavigationMenuItem>
-              <NavigationMenuTrigger>About Us</NavigationMenuTrigger>
+              <NavigationMenuTrigger className="whitespace-nowrap px-2.5 2xl:px-3.5">About Us</NavigationMenuTrigger>
               <NavigationMenuContent>
                 <div className="grid w-[460px] grid-cols-1 gap-1 p-3">
                   {ABOUT_NAV.map((item, i) => {
@@ -138,7 +139,7 @@ export function Navbar() {
               <NavigationMenuLink asChild>
                 <Link
                   href="/how-it-works"
-                  className="inline-flex h-10 items-center rounded-full px-4 text-sm font-medium text-foreground/80 transition-colors hover:bg-muted hover:text-foreground"
+                  className="inline-flex h-10 items-center whitespace-nowrap rounded-full px-2.5 text-sm font-medium text-foreground/80 transition-colors hover:bg-muted hover:text-foreground 2xl:px-3.5"
                 >
                   How It Works
                 </Link>
@@ -146,7 +147,7 @@ export function Navbar() {
             </NavigationMenuItem>
 
             <NavigationMenuItem>
-              <NavigationMenuTrigger>Explore</NavigationMenuTrigger>
+              <NavigationMenuTrigger className="whitespace-nowrap px-2.5 2xl:px-3.5">Explore</NavigationMenuTrigger>
               <NavigationMenuContent>
                 <div className="grid w-[420px] grid-cols-1 gap-1 p-3">
                   {EXPLORE_NAV.map((item, i) => {
@@ -177,7 +178,7 @@ export function Navbar() {
             </NavigationMenuItem>
 
             <NavigationMenuItem>
-              <NavigationMenuTrigger>Category</NavigationMenuTrigger>
+              <NavigationMenuTrigger className="whitespace-nowrap px-2.5 2xl:px-3.5">Category</NavigationMenuTrigger>
               <NavigationMenuContent>
                 <div className="grid w-[520px] grid-cols-2 gap-1 p-4">
                   {categories.map((c) => {
@@ -213,10 +214,21 @@ export function Navbar() {
                 </div>
               </NavigationMenuContent>
             </NavigationMenuItem>
+
+            <NavigationMenuItem>
+              <NavigationMenuLink asChild>
+                <Link
+                  href="/blogs"
+                  className="inline-flex h-10 items-center whitespace-nowrap rounded-full px-2.5 text-sm font-medium text-foreground/80 transition-colors hover:bg-muted hover:text-foreground 2xl:px-3.5"
+                >
+                  Blogs
+                </Link>
+              </NavigationMenuLink>
+            </NavigationMenuItem>
           </NavigationMenuList>
         </NavigationMenu>
 
-        <div className="flex items-center gap-1.5">
+        <div className="flex shrink-0 items-center gap-1 xl:gap-1.5">
           <Button
             variant="ghost"
             size="icon"
@@ -246,7 +258,7 @@ export function Navbar() {
                 ))}
               </CommandGroup>
               <CommandGroup heading="Pages & Tools">
-                {[...ABOUT_NAV, ...EXPLORE_NAV].map((page) => (
+                {[...ABOUT_NAV, ...EXPLORE_NAV, { label: "Blogs", href: "/blogs", description: "Stories, Zakat guides & community insights" }].map((page) => (
                   <CommandItem
                     key={page.href}
                     value={`${page.label} ${page.description}`}

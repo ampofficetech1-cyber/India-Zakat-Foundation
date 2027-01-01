@@ -15,6 +15,7 @@ export const MAIN_NAV = [
   { label: "About Us", href: "/about" },
   { label: "How It Works", href: "/how-it-works" },
   { label: "Explore", href: "/causes" },
+  { label: "Blogs", href: "/blogs" },
 ] as const;
 
 export const ABOUT_NAV = [
@@ -70,6 +71,11 @@ export const EXPLORE_NAV = [
     label: "Articles on Zakat",
     href: "/explore/articles-on-zakat",
     description: "109 curated research papers & Zakat insights",
+  },
+  {
+    label: "Achievement Report",
+    href: "/explore/achievement-report",
+    description: "6-year impact video & annual achievement PDFs",
   },
   {
     label: "Volunteer with Us",

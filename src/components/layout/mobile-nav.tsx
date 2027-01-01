@@ -36,7 +36,7 @@ export function MobileNav() {
   return (
     <Sheet open={open} onOpenChange={handleOpenChange}>
       <SheetTrigger asChild>
-        <Button variant="ghost" size="icon" aria-label="Open menu" className="lg:hidden">
+        <Button variant="ghost" size="icon" aria-label="Open menu" className="xl:hidden">
           <Menu />
         </Button>
       </SheetTrigger>
@@ -127,6 +127,15 @@ export function MobileNav() {
               </div>
             )}
           </div>
+
+          <SheetClose asChild>
+            <Link
+              href="/blogs"
+              className="rounded-xl px-3 py-2.5 text-sm font-medium text-foreground hover:bg-muted"
+            >
+              Blogs
+            </Link>
+          </SheetClose>
         </nav>
 
         <div className="mt-4 flex flex-col gap-2">
