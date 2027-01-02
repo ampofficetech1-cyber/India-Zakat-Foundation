@@ -461,7 +461,7 @@ export function Hero() {
           <div className="mt-7 flex w-full max-w-xs flex-col gap-3 sm:max-w-none sm:flex-row sm:justify-center lg:w-auto lg:justify-start">
             <Button size="lg" asChild className="shadow-glow">
               <Link href="/causes">
-                Donate Now <ArrowRight className="h-4 w-4" />
+                Explore <ArrowRight className="h-4 w-4" />
               </Link>
             </Button>
             <Button
